@@ -33,7 +33,7 @@ export function Concept({labels,aria}){
 
 const SV=['/servizi/consulenza-cantiere','/servizi/sicurezza-rspp','/servizi/progettazione-impianti']
 // imgs: una foto diversa per ogni pagina (nessuna immagine ripetuta nel sito); foto decorative, il testo della card basta
-export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={imgs[i]} alt=""/><span className="num">0{i+1}</span><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
+export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={imgs[i]} alt=""/><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
 
 export function Certs({c,compact}){
   return(<div className={`certs${compact?' compact':''}`}>
