@@ -11,7 +11,7 @@
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:110px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--f);font-stretch:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4{font-family:var(--f);font-stretch:82%;font-weight:760;margin:0;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--f);font-stretch:82%;font-weight:760;margin:0;line-height:1.08;letter-spacing:-.005em;word-spacing:.12em;text-wrap:balance}
 em{font-style:normal;color:inherit}
 a{color:inherit}:focus-visible{outline:3px solid var(--hiviz);outline-offset:3px;border-radius:4px}
 img{max-width:100%}
@@ -54,7 +54,7 @@ nav .links a.on::after,nav .links a:hover::after{transform:scaleX(1)}
 @keyframes pan{to{transform:scale(1.05)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,30,34,.82) 0%,rgba(4,30,34,.6) 45%,rgba(4,30,34,.25) 100%)}
 .hero .in{position:relative;z-index:2;padding:96px 28px 72px;width:100%;max-width:1180px;margin:0 auto}
-.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);font-stretch:78%;font-weight:800;max-width:14ch;letter-spacing:-.022em;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);font-stretch:78%;font-weight:800;max-width:14ch;letter-spacing:-.01em;word-spacing:.1em;text-shadow:0 2px 20px rgba(0,0,0,.3)}
 .hero.sm h1{font-size:clamp(2.3rem,5vw,3.9rem)}
 .hero p{max-width:52ch;margin:22px 0 32px;font-size:1.25rem;line-height:1.55;font-weight:450;text-shadow:0 1px 10px rgba(0,0,0,.45)}.hero.sm p{margin-bottom:0}
 .hero .eyebrow{color:var(--hiviz)}
@@ -93,7 +93,7 @@ h2{font-size:clamp(2.1rem,4.2vw,3.4rem);margin-bottom:18px;max-width:20ch}
 .svc .more{margin-top:auto;align-self:flex-start}.svc .chips{margin-bottom:22px}
 .deep{text-align:center}.deep h2{margin-left:auto;margin-right:auto}.deep .eyebrow{justify-content:center}.deep .eyebrow.light{color:var(--brand)}
 /* fascia gialla: il nastro di cantiere */
-.mq{overflow:hidden;white-space:nowrap;background:var(--hiviz);color:var(--ink);padding:18px 0;font:820 clamp(1.5rem,3.4vw,2.4rem)/1 var(--f);font-stretch:72%;letter-spacing:.01em;text-transform:uppercase}
+.mq{overflow:hidden;white-space:nowrap;background:var(--hiviz);color:var(--ink);padding:18px 0;font:820 clamp(1.5rem,3.4vw,2.4rem)/1 var(--f);font-stretch:72%;letter-spacing:.01em;word-spacing:.15em;text-transform:uppercase}
 .mq span{display:inline-block;animation:mq 40s linear infinite;padding-right:40px}@keyframes mq{to{transform:translateX(-100%)}}
 .vals{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:52px;text-align:left}.vals h3{font-size:1.4rem;margin-bottom:8px;color:var(--brand)}.vals p{margin:0;color:var(--mute);font-size:17px}
 .vals div{border-top:3px solid var(--hiviz);padding-top:18px}
