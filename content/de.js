@@ -16,7 +16,7 @@ const de={
     real:{"eyebrow": "Aus unserer Arbeit", "h": "Projekte und Lösungen.", "lead": "Einige Bilder, die von unserer Arbeit erzählen.", "link": "Alle ansehen →"},
     title:['Mehr Kompetenzen, ','eine Vision.'],
     text:"Von Modena aus begleiten wir Unternehmen, Fachleute und Privatpersonen bei der Entwicklung ihrer Projekte – mit Wissen, Innovation und Nachhaltigkeit.",
-    s1:{eyebrow:'Was wir tun',h:"Viele Kompetenzen, eine Richtung: Nachhaltigkeit.",lead:"Ein Netzwerk von Kompetenzen, das Baustellenberatung, Arbeitssicherheit und Anlagenplanung vereint und die Nachhaltigkeit in den Mittelpunkt jeder Entscheidung und jedes Projekts stellt."},
+    s1:{eyebrow:'Was wir tun',h:"Viele Bereiche, eine Green-Vision.",lead:"Ein Netzwerk von Kompetenzen, das Baustellenberatung, Arbeitssicherheit und Anlagenplanung vereint und die Nachhaltigkeit in den Mittelpunkt jeder Entscheidung und jedes Projekts stellt."},
     mq:'Vorbeugen · Organisieren · Schützen · ',
     name:{eyebrow:'Der Name',h:"Matrix: wo Ideen und Projekte Gestalt annehmen.",lead:["Der Name Matrix leitet sich vom lateinischen mater ab und verweist auf die Matrix als Ursprung und erzeugendes Prinzip.", "Aus dieser Idee entsteht unsere Identität: eine Struktur, die unterschiedliche Kompetenzen, Kenntnisse und Bereiche miteinander verbindet und sie in einer gemeinsamen Vision zusammenführt, die auf Nachhaltigkeit und Fortschritt beruht.", "Nicht ein einzelner Bereich definiert uns, sondern das Prinzip, das sie verbindet."],link:'Über uns →'},
     concept:["Nachhaltigkeit", "Innovation", "Technologie", "Fortschritt", "Verantwortung", "Wissen"],conceptAria:"Nachhaltigkeit, Innovation, Technologie, Fortschritt, Verantwortung und Wissen fließen in Matrix zusammen",

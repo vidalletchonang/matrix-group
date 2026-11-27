@@ -16,7 +16,7 @@ const en={
     real:{"eyebrow": "From our work", "h": "Projects and solutions.", "lead": "A few images that tell the story of our work.", "link": "See them all →"},
     title:['More expertise, ','one vision.'],
     text:"From Modena, we support companies, professionals and private clients in developing their projects, combining knowledge, innovation and sustainability.",
-    s1:{eyebrow:'What we do',h:"Many skills, one direction: sustainability.",lead:"An ecosystem of expertise covering construction site consulting, occupational health and safety and plant design, with sustainability at the heart of every choice and project."},
+    s1:{eyebrow:'What we do',h:"Many sectors, one Green vision.",lead:"An ecosystem of expertise covering construction site consulting, occupational health and safety and plant design, with sustainability at the heart of every choice and project."},
     mq:'Prevent · Organise · Protect · ',
     name:{eyebrow:'The name',h:"Matrix: where ideas and projects take shape.",lead:["The name Matrix comes from the Latin mater, recalling the idea of a matrix: origin and generating principle.", "Our identity grows from this idea: an organisation that connects different skills, knowledge and sectors and brings them together in a shared vision based on sustainability and progress.", "We are not defined by any single sector, but by the principle that unites them."],link:'About us →'},
     concept:["Sustainability", "Innovation", "Technology", "Progress", "Responsibility", "Knowledge"],conceptAria:"Sustainability, innovation, technology, progress, responsibility and knowledge converge in Matrix",

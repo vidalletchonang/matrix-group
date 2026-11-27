@@ -16,7 +16,7 @@ const fr={
     real:{"eyebrow": "Nos interventions", "h": "Projets et solutions.", "lead": "Quelques images qui racontent notre travail.", "link": "Tout voir →"},
     title:['Plus de compétences, ','une seule vision.'],
     text:"Depuis Modène, nous accompagnons entreprises, professionnels et particuliers dans le développement de leurs projets, en alliant connaissances, innovation et durabilité.",
-    s1:{eyebrow:'Ce que nous faisons',h:"De multiples compétences, une seule direction : la durabilité.",lead:"Un écosystème de compétences qui réunit le conseil de chantier, la sécurité au travail et la conception d’installations, en plaçant la durabilité au cœur de chaque choix et de chaque projet."},
+    s1:{eyebrow:'Ce que nous faisons',h:"De multiples secteurs, une seule vision Green.",lead:"Un écosystème de compétences qui réunit le conseil de chantier, la sécurité au travail et la conception d’installations, en plaçant la durabilité au cœur de chaque choix et de chaque projet."},
     mq:'Prévenir · Organiser · Protéger · ',
     name:{eyebrow:'Le nom',h:"Matrix : là où idées et projets prennent forme.",lead:["Le nom Matrix vient du latin mater et évoque l’idée de matrice : origine et principe générateur.", "C’est de cette idée que naît notre identité : une structure capable de relier des compétences, des savoirs et des secteurs différents pour les réunir dans une vision commune, fondée sur la durabilité et le progrès.", "Ce n’est pas un secteur qui nous définit, mais le principe qui les unit."],link:'Qui sommes-nous →'},
     concept:["Durabilité", "Innovation", "Technologie", "Progrès", "Responsabilité", "Connaissance"],conceptAria:"Durabilité, innovation, technologie, progrès, responsabilité et connaissance convergent dans Matrix",

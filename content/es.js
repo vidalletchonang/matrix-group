@@ -16,7 +16,7 @@ const es={
     real:{"eyebrow": "Nuestros trabajos", "h": "Proyectos y soluciones.", "lead": "Algunas imágenes que cuentan nuestro trabajo.", "link": "Ver todas →"},
     title:['Más competencias, ','una sola visión.'],
     text:"Desde Módena acompañamos a empresas, profesionales y particulares en el desarrollo de sus proyectos, combinando conocimiento, innovación y sostenibilidad.",
-    s1:{eyebrow:'Qué hacemos',h:"Múltiples competencias, una sola dirección: la sostenibilidad.",lead:"Un ecosistema de competencias que abarca la consultoría de obra, la seguridad laboral y el diseño de instalaciones, situando la sostenibilidad en el centro de cada decisión y cada proyecto."},
+    s1:{eyebrow:'Qué hacemos',h:"Múltiples sectores, una única visión Green.",lead:"Un ecosistema de competencias que abarca la consultoría de obra, la seguridad laboral y el diseño de instalaciones, situando la sostenibilidad en el centro de cada decisión y cada proyecto."},
     mq:'Prevenir · Organizar · Proteger · ',
     name:{eyebrow:'El nombre',h:"Matrix: donde las ideas y los proyectos toman forma.",lead:["El nombre Matrix procede del latín mater y evoca la idea de matriz: origen y principio generador.", "De esta idea nace nuestra identidad: una estructura capaz de relacionar competencias, conocimientos y sectores distintos y reunirlos en una visión común, basada en la sostenibilidad y el progreso.", "No nos define un único sector, sino el principio que los une."],link:'Quiénes somos →'},
     concept:["Sostenibilidad", "Innovación", "Tecnología", "Progreso", "Responsabilidad", "Conocimiento"],conceptAria:"Sostenibilidad, innovación, tecnología, progreso, responsabilidad y conocimiento convergen en Matrix",

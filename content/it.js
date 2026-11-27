@@ -15,7 +15,7 @@ const it={
     real:{"eyebrow": "Dai nostri interventi", "h": "Progetti e soluzioni.", "lead": "Alcune immagini che raccontano il nostro lavoro.", "link": "Guarda tutte →"},
     title:['Più competenze, ','una sola visione.'],
     text:"Da Modena affianchiamo imprese, professionisti e privati nello sviluppo dei loro progetti, coniugando conoscenza, innovazione e sostenibilità.",
-    s1:{eyebrow:'Cosa facciamo',h:"Molteplici competenze, un’unica direzione: la sostenibilità.",lead:"Un ecosistema di competenze che abbraccia la consulenza di cantiere, la sicurezza sul lavoro e la progettazione impiantistica, ponendo la sostenibilità al centro di ogni scelta e progetto."},
+    s1:{eyebrow:'Cosa facciamo',h:"Molteplici settori, un’unica visione Green.",lead:"Un ecosistema di competenze che abbraccia la consulenza di cantiere, la sicurezza sul lavoro e la progettazione impiantistica, ponendo la sostenibilità al centro di ogni scelta e progetto."},
     mq:'Prevenire · Organizzare · Proteggere · ',
     name:{eyebrow:'Il nome',h:"Matrix: il punto da cui idee e progetti prendono forma.",lead:["Il nome Matrix deriva dal latino mater, richiamando il concetto di matrice, origine e principio generativo.", "Da questa idea nasce la nostra identità: una realtà capace di mettere in relazione competenze, conoscenze e settori differenti, riconducendoli a una visione comune, fondata sulla sostenibilità e sul progresso.", "Non è il singolo settore a definirci, ma il principio che li accomuna."],link:'Chi siamo →'},
     concept:["Sostenibilità", "Innovazione", "Tecnologia", "Progresso", "Responsabilità", "Conoscenza"],conceptAria:"Sostenibilità, innovazione, tecnologia, progresso, responsabilità e conoscenza convergono in Matrix",
