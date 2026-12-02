@@ -19,7 +19,10 @@ const ld=(lang,t)=>({'@context':'https://schema.org','@type':'ProfessionalServic
   contactPoint:{'@type':'ContactPoint',telephone:SITE.tel.replace(/ /g,''),email:SITE.mail,contactType:'customer service',availableLanguage:['it','en','fr','de','es']},
   sameAs:[SOCIAL.fb,SOCIAL.ig]})
 export default async function Root({children,params}){const {lang}=await params;if(!LANGS.includes(lang))notFound();const t=dict(lang);const f=t.footer;const tel=SITE.tel.replace(/ /g,'')
-  return(<html lang={lang}><head><link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/></head><body>
+  return(<html lang={lang} suppressHydrationWarning><head><link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+{/* Sipario d'apertura: solo sulla home, alla prima visita della sessione, senza animazioni ridotte. Se lo script non gira, il sipario non appare. */}
+<script dangerouslySetInnerHTML={{__html:"try{var k='mg-sipario';if(/^\\/(en|fr|de|es)?\\/?$/.test(location.pathname)&&!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-sipario','');sessionStorage.setItem(k,'1')}catch(e){}"}}/></head><body>
+<div className="sipario" aria-hidden="true"><div className="sp l"/><div className="sp r"/><div className="sp-in"><img src="/logo-dark.svg" alt="" width="1885" height="640"/><span>{t.top}</span></div></div>
 <a className="skip" href="#main">{t.nav.skip}</a>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld(lang,t))}}/>
 {lang==='it'&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Matrix Group',alternateName:['Matrix Group Modena','matrix-group.it'],url:BASE+'/',publisher:{'@id':BASE+'/#org'}})}}/>}
