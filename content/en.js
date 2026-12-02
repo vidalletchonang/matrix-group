@@ -3,7 +3,7 @@ const en={
   legalNote:'This is a courtesy translation. In case of discrepancies, the Italian version prevails.',
   meta:{title:'Matrix Group | More expertise, one vision',desc:"Construction site consulting, occupational health and safety and RSPP, plant design and permitting in Modena, Italy. Matrix Group: integrated expertise for sustainable projects."},
   top:"Sustainability · Innovation · Modena",
-  nav:{home:'Home',chi:'About us',servizi:'Services',progetti:'Projects',faq:'FAQ',contatti:'Contact',cta:'Get in touch',open:'Open menu',close:'Close menu',skip:'Skip to content',lang:'Language'},
+  nav:{all:"All services",home:'Home',chi:'About us',servizi:'Services',progetti:'Projects',faq:'FAQ',contatti:'Contact',cta:'Get in touch',open:'Open menu',close:'Close menu',skip:'Skip to content',lang:'Language'},
   hero:{cta1:'Request a call back',cta2:'Our services'},
   video:{play:'Video',pause:'Pause',playL:'Play the video',pauseL:'Pause the video'},
   ct:{"follow": "Follow us", "call": "Call", "sms": "Text", "wa": "WhatsApp", "waL": "Message us on WhatsApp", "msg": "Hello, I would like some information about your services."},

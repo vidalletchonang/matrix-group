@@ -3,7 +3,7 @@ const fr={
   legalNote:'Cette traduction est fournie à titre indicatif. En cas de divergence, la version italienne fait foi.',
   meta:{title:'Matrix Group | Plus de compétences, une seule vision',desc:"Conseil de chantier, santé et sécurité au travail et RSPP, conception d’installations et autorisations à Modène (Italie). Matrix Group : des compétences intégrées pour des projets durables."},
   top:"Durabilité · Innovation · Modène",
-  nav:{home:'Accueil',chi:'Qui sommes-nous',servizi:'Services',progetti:'Projets',faq:'FAQ',contatti:'Contact',cta:'Nous contacter',open:'Ouvrir le menu',close:'Fermer le menu',skip:'Aller au contenu',lang:'Langue'},
+  nav:{all:"Tous les services",home:'Accueil',chi:'Qui sommes-nous',servizi:'Services',progetti:'Projets',faq:'FAQ',contatti:'Contact',cta:'Nous contacter',open:'Ouvrir le menu',close:'Fermer le menu',skip:'Aller au contenu',lang:'Langue'},
   hero:{cta1:'Demander un contact',cta2:'Nos services'},
   video:{play:'Vidéo',pause:'Pause',playL:'Lire la vidéo',pauseL:'Mettre la vidéo en pause'},
   ct:{"follow": "Suivez-nous", "call": "Appeler", "sms": "SMS", "wa": "WhatsApp", "waL": "Écrivez-nous sur WhatsApp", "msg": "Bonjour, je souhaiterais avoir des informations sur vos services."},

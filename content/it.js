@@ -2,7 +2,7 @@ const it={
   code:'it',locale:'it_IT',name:'Italiano',
   meta:{title:'Matrix Group | Più competenze, una sola visione',desc:"Consulenza di cantiere, sicurezza sul lavoro e RSPP, progettazione di impianti e autorizzazioni a Modena. Matrix Group: competenze integrate per progetti sostenibili."},
   top:"Sostenibilità · Innovazione · Modena",
-  nav:{home:'Home',chi:'Chi siamo',servizi:'Servizi',progetti:'Progetti',faq:'FAQ',contatti:'Contatti',cta:'Contattaci',open:'Apri il menu',close:'Chiudi il menu',skip:'Vai al contenuto',lang:'Lingua'},
+  nav:{all:"Tutti i servizi",home:'Home',chi:'Chi siamo',servizi:'Servizi',progetti:'Progetti',faq:'FAQ',contatti:'Contatti',cta:'Contattaci',open:'Apri il menu',close:'Chiudi il menu',skip:'Vai al contenuto',lang:'Lingua'},
   hero:{cta1:'Richiedi un contatto',cta2:'I nostri servizi'},
   video:{play:'Video',pause:'Pausa',playL:'Riproduci il video',pauseL:'Metti in pausa il video'},
   ct:{"follow": "Seguici", "call": "Chiama", "sms": "SMS", "wa": "WhatsApp", "waL": "Scrivici su WhatsApp", "msg": "Buongiorno, vorrei avere informazioni sui vostri servizi."},

@@ -3,7 +3,7 @@ const de={
   legalNote:'Diese Übersetzung dient nur zur Information. Bei Abweichungen ist die italienische Fassung maßgeblich.',
   meta:{title:'Matrix Group | Mehr Kompetenzen, eine Vision',desc:"Baustellenberatung, Arbeitssicherheit und RSPP, Anlagenplanung und Genehmigungen in Modena (Italien). Matrix Group: vernetzte Kompetenzen für nachhaltige Projekte."},
   top:"Nachhaltigkeit · Innovation · Modena",
-  nav:{home:'Startseite',chi:'Über uns',servizi:'Leistungen',progetti:'Projekte',faq:'FAQ',contatti:'Kontakt',cta:'Kontakt aufnehmen',open:'Menü öffnen',close:'Menü schließen',skip:'Zum Inhalt springen',lang:'Sprache'},
+  nav:{all:"Alle Leistungen",home:'Startseite',chi:'Über uns',servizi:'Leistungen',progetti:'Projekte',faq:'FAQ',contatti:'Kontakt',cta:'Kontakt aufnehmen',open:'Menü öffnen',close:'Menü schließen',skip:'Zum Inhalt springen',lang:'Sprache'},
   hero:{cta1:'Rückruf anfordern',cta2:'Unsere Leistungen'},
   video:{play:'Video',pause:'Pause',playL:'Video abspielen',pauseL:'Video anhalten'},
   ct:{"follow": "Folgen Sie uns", "call": "Anrufen", "sms": "SMS", "wa": "WhatsApp", "waL": "Schreiben Sie uns auf WhatsApp", "msg": "Guten Tag, ich hätte gerne Informationen zu Ihren Leistungen."},

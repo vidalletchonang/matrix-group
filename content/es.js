@@ -3,7 +3,7 @@ const es={
   legalNote:'Esta traducción se ofrece a título informativo. En caso de discrepancia, prevalece la versión italiana.',
   meta:{title:'Matrix Group | Más competencias, una sola visión',desc:"Consultoría de obra, seguridad laboral y RSPP, diseño de instalaciones y permisos en Módena (Italia). Matrix Group: competencias integradas para proyectos sostenibles."},
   top:"Sostenibilidad · Innovación · Módena",
-  nav:{home:'Inicio',chi:'Quiénes somos',servizi:'Servicios',progetti:'Proyectos',faq:'FAQ',contatti:'Contacto',cta:'Contáctanos',open:'Abrir el menú',close:'Cerrar el menú',skip:'Ir al contenido',lang:'Idioma'},
+  nav:{all:"Todos los servicios",home:'Inicio',chi:'Quiénes somos',servizi:'Servicios',progetti:'Proyectos',faq:'FAQ',contatti:'Contacto',cta:'Contáctanos',open:'Abrir el menú',close:'Cerrar el menú',skip:'Ir al contenido',lang:'Idioma'},
   hero:{cta1:'Solicitar contacto',cta2:'Nuestros servicios'},
   video:{play:'Vídeo',pause:'Pausa',playL:'Reproducir el vídeo',pauseL:'Pausar el vídeo'},
   ct:{"follow": "Síguenos", "call": "Llamar", "sms": "SMS", "wa": "WhatsApp", "waL": "Escríbenos por WhatsApp", "msg": "Buenos días, me gustaría recibir información sobre sus servicios."},
