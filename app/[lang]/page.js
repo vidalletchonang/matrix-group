@@ -8,6 +8,7 @@ export default async function Home({params}){const {lang}=await params;const t=d
   return(<>
 <Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} t={t.video}/></Hero>
 <section><div className="w"><span className="eyebrow">{h.s1.eyebrow}</span><h2>{h.s1.h}</h2><p className="lead">{h.s1.lead}</p><ServiceCards t={t} lang={lang} imgs={[PX.progetto,'impalcatura',AT.fvCampi]}/></div></section>
+<section className="soft"><div className="w grid2 newsol"><Photo id="/uvcat-torre.webp" alt={h.san.alt} ratio="1/1"/><div><span className="eyebrow">{h.san.eyebrow}</span><h2>{h.san.h}</h2><p className="lead">{h.san.p}</p><div className="chips">{h.san.c.map(x=><i key={x}>{x}</i>)}</div><Link className="btn" href={href(lang,'/servizi/sanificazione-aria')}>{h.san.btn}</Link></div></div></section>
 <div className="mq" aria-hidden="true"><span>{h.mq.repeat(4)}</span><span>{h.mq.repeat(4)}</span></div>
 <section><div className="w grid2"><div><span className="eyebrow">{h.name.eyebrow}</span><h2>{h.name.h}</h2><div className="leads">{h.name.lead.map(x=><p className="lead" key={x}>{x}</p>)}</div><Link className="more" href={href(lang,'/chi-siamo')}>{h.name.link}</Link></div><Concept labels={h.concept} aria={h.conceptAria}/></div></section>
 <section><div className="w"><span className="eyebrow">{h.steps.eyebrow}</span><h2>{h.steps.h}</h2><div className="steps">{h.steps.items.map(([a,b])=><div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></div></section>
