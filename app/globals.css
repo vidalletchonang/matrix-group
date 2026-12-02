@@ -249,20 +249,30 @@ nav .links .ddm a.all{color:var(--brand);border-top:1px solid var(--line);border
 .models>.img{background:#071C20;border-radius:14px;aspect-ratio:auto;min-height:300px}.models>.img img{position:absolute;inset:0;object-fit:contain}
 @media(max-width:980px){.models{grid-template-columns:1fr 1fr}.models>.img{grid-column:1/-1;aspect-ratio:16/9;height:auto}}
 @media(max-width:640px){.models{grid-template-columns:1fr}}
-/* sipario d'apertura (solo home, prima visita della sessione) */
+/* sipario d'apertura: velluto che si apre in due, raccogliendosi ai lati */
 .sipario{display:none}
-html[data-sipario] .sipario{display:block;position:fixed;inset:0;z-index:1000;pointer-events:none;animation:sp-end 0s linear 2.9s forwards}
-.sipario .sp{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#05282D 0,#0A4B53 26px,#073A40 40px,#04262B 58px);box-shadow:inset 0 -120px 160px -60px rgba(0,0,0,.45);pointer-events:auto}
-.sipario .sp.l{left:0;animation:sp-l 1.15s cubic-bezier(.75,0,.2,1) 1.45s forwards}
-.sipario .sp.r{right:0;animation:sp-r 1.15s cubic-bezier(.75,0,.2,1) 1.45s forwards}
-.sipario .sp.l::after,.sipario .sp.r::after{content:"";position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
-.sipario .sp.l::after{right:0;transform:scaleX(-1)}.sipario .sp.r::after{left:0}
-.sipario .sp-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#E6EEEF;opacity:0;animation:sp-logo 1.5s ease .1s forwards}
-.sipario .sp-in img{width:min(320px,62vw);height:auto}
-.sipario .sp-in span{font:600 13px var(--f);letter-spacing:.32em;text-transform:uppercase;color:#CFE0E1;display:flex;align-items:center;gap:14px}
-.sipario .sp-in span::before,.sipario .sp-in span::after{content:"";width:28px;height:2px;background:var(--hiviz)}
-@keyframes sp-logo{0%{opacity:0;transform:translateY(8px)}35%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
-@keyframes sp-l{to{transform:translateX(-102%)}}
-@keyframes sp-r{to{transform:translateX(102%)}}
-@keyframes sp-end{to{visibility:hidden}}
+html[data-sipario] .sipario{display:block;position:fixed;inset:0;z-index:1000;background:#04262B}
+html.sp-lock{overflow:hidden}
+html[data-sipario] .sipario.is-parting{background:transparent}
+.sipario .sp{position:absolute;top:0;bottom:0;width:50.5%;background-image:linear-gradient(180deg,rgba(0,0,0,.42),transparent 18% 80%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#052A2F 0,#0B5059 14px,#0E5D66 22px,#08414A 38px,#04252A 56px,#073840 64px)}
+.sipario .sp.l{left:0;transform-origin:0 0}
+.sipario .sp.r{right:0;transform-origin:100% 0;background-image:linear-gradient(180deg,rgba(0,0,0,.42),transparent 18% 80%,rgba(0,0,0,.5)),repeating-linear-gradient(270deg,#052A2F 0,#0B5059 14px,#0E5D66 22px,#08414A 38px,#04252A 56px,#073840 64px)}
+.sipario .sp::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,199,44,.07) 50%,transparent 70%);animation:sp-breathe 4s ease-in-out infinite alternate}
+.sipario .sp::before{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:1}
+.sipario .sp.l::before{right:0;background:linear-gradient(270deg,rgba(0,0,0,.45),transparent)}
+.sipario .sp.r::before{left:0;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent)}
+.sipario.is-parting .sp.l{animation:sp-l var(--ms,1.6s) cubic-bezier(.77,0,.18,1) forwards}
+.sipario.is-parting .sp.r{animation:sp-r var(--ms,1.6s) cubic-bezier(.77,0,.18,1) forwards}
+@keyframes sp-l{0%{transform:none}45%{transform:translateX(-30%) skewX(3deg) scaleX(.82)}100%{transform:translateX(-104%) scaleX(.55)}}
+@keyframes sp-r{0%{transform:none}45%{transform:translateX(30%) skewX(-3deg) scaleX(.82)}100%{transform:translateX(104%) scaleX(.55)}}
+.sipario .sp-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;pointer-events:none;animation:sp-in .9s ease both;transition:opacity .4s ease}
+.sipario.is-parting .sp-in{opacity:0}
+.sipario .sp-in img{width:clamp(190px,26vw,340px);height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.sipario .sp-in span{font:600 clamp(10px,1.1vw,13px) var(--f);letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase;color:var(--hiviz);display:flex;align-items:center;gap:14px}
+.sipario .sp-in span::before,.sipario .sp-in span::after{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+@keyframes sp-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes sp-breathe{from{opacity:.25}to{opacity:.85}}
+/* se lo script non gestisce il sipario, sparisce comunque */
+.sipario:not(.is-managed){animation:sp-fail 1.2s ease 6s forwards}
+@keyframes sp-fail{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){html[data-sipario] .sipario{display:none}}
