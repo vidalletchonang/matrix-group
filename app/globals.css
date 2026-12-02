@@ -252,7 +252,6 @@ nav .links .ddm a.all{color:var(--brand);border-top:1px solid var(--line);border
 /* sipario d'apertura (solo home, prima visita della sessione) */
 .sipario{display:none}
 html[data-sipario] .sipario{display:block;position:fixed;inset:0;z-index:1000;pointer-events:none;animation:sp-end 0s linear 2.9s forwards}
-html[data-sipario] body{overflow:hidden;animation:sp-scroll 0s linear 2.6s forwards}
 .sipario .sp{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#05282D 0,#0A4B53 26px,#073A40 40px,#04262B 58px);box-shadow:inset 0 -120px 160px -60px rgba(0,0,0,.45);pointer-events:auto}
 .sipario .sp.l{left:0;animation:sp-l 1.15s cubic-bezier(.75,0,.2,1) 1.45s forwards}
 .sipario .sp.r{right:0;animation:sp-r 1.15s cubic-bezier(.75,0,.2,1) 1.45s forwards}
@@ -266,5 +265,4 @@ html[data-sipario] body{overflow:hidden;animation:sp-scroll 0s linear 2.6s forwa
 @keyframes sp-l{to{transform:translateX(-102%)}}
 @keyframes sp-r{to{transform:translateX(102%)}}
 @keyframes sp-end{to{visibility:hidden}}
-@keyframes sp-scroll{to{overflow:auto}}
 @media(prefers-reduced-motion:reduce){html[data-sipario] .sipario{display:none}}
