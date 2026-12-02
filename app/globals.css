@@ -213,3 +213,34 @@ footer .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:38px;padding-to
 }
 @media(max-width:640px){.topbar .w>span:first-child{display:none}.topbar .w{justify-content:center;text-align:center}}
 @media(max-width:520px){.steps,.vals,.grid4{grid-template-columns:1fr}.w{padding:0 20px}.topbar{font-size:13.5px}body{font-size:17.5px}}
+
+/* sanificazione dell'aria (UVCAT) */
+.newsol{grid-template-columns:.8fr 1.2fr}.newsol .img{background:#071C20;border-radius:14px}.newsol .img img{object-fit:contain}.newsol .lead{margin-bottom:8px}.newsol .chips{margin:18px 0 28px}
+.tech{display:grid;gap:18px}.tech .card h3{font-size:1.5rem}
+.chips.big i{font-size:17px;padding:9px 16px;background:#fff;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}.stats>div{background:var(--deep);color:#fff;border-radius:14px;padding:34px}.stats b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--f);font-stretch:75%;color:var(--hiviz)}.stats p{margin:14px 0 10px;font-size:18px;color:#E6EEEF}.stats small{display:block;font-size:14.5px;color:#A9C2C5}
+.models{gap:24px;margin-top:30px;align-items:stretch}.models h3{font-size:1.9rem}.models dl{display:grid;gap:0;margin:18px 0 0}.models dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:16.5px}.models dt{color:var(--mute)}.models dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:820px){.newsol,.stats{grid-template-columns:1fr}}
+.newsol .chips i{background:#fff;border:1px solid var(--line)}
+
+/* menu a tendina dei servizi */
+nav .dd{position:relative;display:flex;align-items:center}
+nav .dd>a{padding-right:4px}
+nav .ddb{background:none;border:0;padding:8px 6px;margin-left:-2px;cursor:pointer;color:var(--ink);display:flex;align-items:center;border-radius:6px}
+nav .ddb svg{width:12px;height:8px;transition:transform .2s}
+nav .dd:hover .ddb svg,nav .dd.show .ddb svg{transform:rotate(180deg)}
+nav .ddm{position:absolute;top:100%;left:-8px;min-width:330px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 22px 40px -22px rgba(6,52,58,.5);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:30}
+nav .dd:hover .ddm,nav .dd:focus-within .ddm,nav .dd.show .ddm{opacity:1;visibility:visible;transform:none}
+nav .links .ddm a{font:550 15.5px var(--f);padding:11px 14px;border-radius:8px;color:var(--ink)}
+nav .links .ddm a::after{display:none}
+nav .links .ddm a:hover,nav .links .ddm a.on{background:var(--surface);color:var(--brand)}
+nav .links .ddm a.all{color:var(--brand);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:12px}
+@media(max-width:1180px){
+  nav .dd{flex-wrap:wrap}
+  nav .dd>a{flex:1}
+  nav .ddb{display:none}
+  nav .ddm{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;min-width:0;width:100%;padding:0 0 6px 14px;border-bottom:1px solid var(--line);border-radius:0}
+  nav .links .ddm a{font-size:16.5px;padding:10px 4px;border-bottom:0}
+  nav .links .ddm a.all{display:none}
+  nav .dd>a{border-bottom:0!important}
+}
