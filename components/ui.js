@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import {REAL,CERTS,PHONE,SITE,SOCIAL,KEY} from '../lib/site'
+import {REAL,CERTS,PHONE,SITE,SOCIAL} from '../lib/site'
 import {E,href} from '../lib/i18n'
 
 const u=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=66`
@@ -35,8 +35,33 @@ export function Concept({labels,aria}){
 
 const SV=['/servizi/consulenza-cantiere','/servizi/sicurezza-rspp','/servizi/progettazione-impianti','/servizi/sanificazione-aria']
 // imgs: una foto diversa per ogni pagina (nessuna immagine ripetuta nel sito); foto decorative, il testo della card basta
-// Le card usano sempre la foto chiave del servizio (KEY), identica in Home e in Servizi
-export function ServiceCards({t,lang}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={KEY[i]} alt=""/><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
+// Card dei 4 servizi (pagina Servizi): ogni pagina passa le sue foto, così nessuna si ripete
+export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={imgs[i]} alt=""/><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
+
+// Home: i 4 servizi come card a tutto schermo che, scorrendo, salgono una sopra l'altra (come nel sito di riferimento).
+// La sezione resta "fissata" per l'altezza di una schermata per card; la barra in basso mostra l'avanzamento.
+// Senza JavaScript o con "riduci movimento" le card si leggono semplicemente una dopo l'altra.
+export function Pin({t,lang,imgs}){const n=t.svc.length
+  return(<section className="pin" id="pin" style={{'--n':n}}><div className="pin-track"><div className="pin-sticky"><div className="pin-stage">
+    {t.svc.map((s,i)=><article className="pcard" key={s.t} style={{zIndex:i+1}}>
+      <img {...img(imgs[i],true)} sizes="100vw" alt="" loading={i?'lazy':'eager'} decoding="async"/>
+      <div className="pbody"><span className="pno">{String(i+1).padStart(2,'0')}<small>/{String(n).padStart(2,'0')}</small></span>
+        <h3>{s.t}</h3><p>{s.p}</p><div className="ptags">{s.c.map(x=><span key={x}>{x}</span>)}</div>
+        <Link className="pmore" href={href(lang,SV[i])}>{t.more}</Link></div>
+    </article>)}
+  </div><div className="pin-prog" aria-hidden="true"><i/></div></div></div></section>)}
+
+// Fotografia accanto a un breve testo (passi, ambiti, luoghi…): l'immagine accompagna il titolo che la descrive
+export const Fig=({id,children,ratio='4/3'})=><figure className="fig"><div className="img" style={{aspectRatio:ratio}}><img {...img(id)} sizes="(max-width:820px) 100vw, 33vw" alt="" loading="lazy" decoding="async"/></div>{children}</figure>
+
+// Valori in dissolvenza su foto a tutto schermo, con frecce e pallini (scorre da solo ogni 7 secondi)
+export function Slides({items,imgs,eyebrow,h,sl}){
+  return(<section className="qs" aria-roledescription="carousel" aria-label={h}>
+    {imgs.map((id,i)=><img key={id} className={`qs-bg${i?'':' on'}`} {...img(id,true)} sizes="100vw" alt="" loading="lazy" decoding="async"/>)}
+    <div className="w"><span className="eyebrow light">{eyebrow}</span><h2>{h}</h2>
+      <div className="qs-stage">{items.map(([a,b],i)=><div key={a} className={`qs-s${i?'':' on'}`} aria-hidden={i?'true':undefined}><span className="qs-no">{String(i+1).padStart(2,'0')}</span><h3>{a}</h3><p>{b}</p></div>)}</div>
+      <div className="qs-nav"><button type="button" className="qs-prev" aria-label={sl.prev}>‹</button>{items.map(([a],i)=><button type="button" key={a} className={`qs-dot${i?'':' on'}`} aria-label={a}/>)}<button type="button" className="qs-next" aria-label={sl.next}>›</button></div>
+    </div></section>)}
 
 export function Certs({c,compact}){
   return(<div className={`certs${compact?' compact':''}`}>
