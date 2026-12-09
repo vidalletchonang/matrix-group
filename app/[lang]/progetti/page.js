@@ -1,4 +1,5 @@
-import {Hero,Photo,Cta} from '../../../components/ui'
+import {Hero,Photo,Cta,Fig} from '../../../components/ui'
+import {PX} from '../../../lib/site'
 import {dict,meta} from '../../../lib/i18n'
 // Ogni foto compare una sola volta nel sito: qui copertura e accumulo (indici di prog.real.items)
 const REALG=[[0,'copertura'],[1,'accumulo']]
@@ -9,5 +10,5 @@ export default async function Page({params}){const {lang}=await params;const t=d
 <section><div className="w"><span className="eyebrow">{p.real.eyebrow}</span><h2>{p.real.h}</h2><p className="lead">{p.real.lead}</p>
 <div className="gal two">{REALG.map(([i,id])=>{const a=p.real.items[i];return <article key={a.t} className="tall"><Photo id={id} alt={a.alt} sizes="(max-width:820px) 100vw, 420px"/><div className="t"><h3>{a.t}</h3><p>{a.p}</p></div></article>})}</div></div></section>
 <section className="soft"><div className="w"><span className="eyebrow">{p.s1.eyebrow}</span><h2>{p.s1.h}</h2><p className="lead">{p.s1.lead}</p>
-<div className="grid3" style={{marginTop:30}}>{p.items.map(a=><div className="card" key={a.t}><h3>{a.t}</h3><p>{a.p}</p></div>)}</div></div></section>
+<div className="grid3" style={{marginTop:30}}>{p.items.map((a,i)=><div className="card pic" key={a.t}><Fig id={PX.ambiti[i]}/><h3>{a.t}</h3><p>{a.p}</p></div>)}</div></div></section>
 <Cta t={t} lang={lang} c={p.cta}/></>)}
