@@ -1,10 +1,12 @@
 import Link from 'next/link'
-import {REAL,CERTS,PHONE,SITE,SOCIAL} from '../lib/site'
+import {REAL,CERTS,PHONE,SITE,SOCIAL,KEY} from '../lib/site'
 import {E,href} from '../lib/i18n'
 
 const u=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=66`
 // id = chiave di REAL (foto reale in /public) oppure id Unsplash
 function img(id,big){
+  if(id.startsWith('https://images.pexels.com/')){const w=n=>id.replace(/w=\d+/,'w='+n) // foto Pexels: più misure, il browser sceglie
+    return big?{src:w(1600),srcSet:`${w(800)} 800w, ${w(1600)} 1600w, ${w(2200)} 2200w`}:{src:w(1024),srcSet:`${w(640)} 640w, ${w(1024)} 1024w, ${w(1600)} 1600w`}}
   if(id.startsWith('/')||id.startsWith('http'))return{src:id} // immagine singola (in /public o su un sito del gruppo)
   const r=REAL[id]
   if(r)return{src:`/${id}-${big?1600:720}.webp`,srcSet:`/${id}-720.webp ${r[0]}w, /${id}-1600.webp ${r[1]}w`}
@@ -33,7 +35,8 @@ export function Concept({labels,aria}){
 
 const SV=['/servizi/consulenza-cantiere','/servizi/sicurezza-rspp','/servizi/progettazione-impianti','/servizi/sanificazione-aria']
 // imgs: una foto diversa per ogni pagina (nessuna immagine ripetuta nel sito); foto decorative, il testo della card basta
-export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={imgs[i]} alt=""/><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
+// Le card usano sempre la foto chiave del servizio (KEY), identica in Home e in Servizi
+export function ServiceCards({t,lang}){return(<div className="svcs">{t.svc.map((s,i)=><Link className="svc" href={href(lang,SV[i])} key={s.t}><Photo id={KEY[i]} alt=""/><h3>{s.t}</h3><p>{s.p}</p><div className="chips">{s.c.map(x=><i key={x}>{x}</i>)}</div><span className="more">{t.more}</span></Link>)}</div>)}
 
 export function Certs({c,compact}){
   return(<div className={`certs${compact?' compact':''}`}>
