@@ -376,3 +376,12 @@ section.green .eyebrow::before{display:none}
 .gpil .fig p{margin:0 20px 22px}
 @media(max-width:1100px){.gpil{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.gpil{grid-template-columns:1fr}}
+/* Modulo: scelta Preventivo / Informazioni */
+.seg{border:0;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.seg legend{width:100%;font-weight:650;margin-bottom:8px;color:var(--ink)}
+.seg label{position:relative;cursor:pointer;padding:10px 18px;border:2px solid var(--brand);border-radius:8px;font-weight:650;color:var(--brand)}
+.seg label.on{background:var(--brand);color:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:3px solid var(--hiviz);outline-offset:2px}
+#modulo{scroll-margin-top:110px}
+.btn.s{white-space:nowrap}
