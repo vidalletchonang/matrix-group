@@ -4,9 +4,13 @@ import HeroVideo from '../../components/HeroVideo'
 import {HERO,PX,VID} from '../../lib/site'
 import {dict,href,meta} from '../../lib/i18n'
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang);return meta(lang,'/',{absolute:t.meta.title},t.meta.desc)}
+// foglia: simbolo del nostro impegno Green
+const Leaf=()=><svg className="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 1.6.4 3 1.1 4.2C7.5 14.5 11 11 15.5 9.5 12 11.5 9 15 7.8 20.4 9 21 10.4 21.3 12 21.3 18.5 21.3 20 13 20 4z" fill="currentColor"/></svg>
 export default async function Home({params}){const {lang}=await params;const t=dict(lang);const h=t.home
   return(<>
 <Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} clips={HERO.home.clips.map(c=>c.img?{...c,label:t.prog.real.items[2].t}:c)} t={t.video}/></Hero>
+<section className="green"><div className="w"><span className="eyebrow"><Leaf/>{h.green.eyebrow}</span><h2>{h.green.h}</h2><p className="lead">{h.green.lead}</p>
+<div className="gpil">{h.green.items.map(([a,b],i)=><Fig key={a} id={PX.green[i]}><h3><Leaf/>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
 <section><div className="w"><span className="eyebrow">{h.s1.eyebrow}</span><h2>{h.s1.h}</h2><p className="lead">{h.s1.lead}</p></div></section>
 <Pin t={t} lang={lang} imgs={PX.pin}/>
 <div className="mq" aria-hidden="true"><span>{h.mq.repeat(4)}</span><span>{h.mq.repeat(4)}</span></div>
