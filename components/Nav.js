@@ -27,6 +27,6 @@ export default function Nav({t,lang,sv=[]}){
         </div>
         :<Link key={p} href={hr(lang,p)} className={on(p)?'on':''} aria-current={on(p)?'page':undefined}>{l}</Link>)}</div>
       <div className="langs" role="group" aria-label={t.lang}>{LANGS.map(l=><Link key={l} href={hr(l,base)} hrefLang={l} lang={l} title={NAMES[l]} className={l===lang?'cur':''} aria-current={l===lang?'true':undefined}>{l.toUpperCase()}</Link>)}</div>
-      <Link className="btn s" href={hr(lang,'/contatti')}>{t.cta}</Link>
+      <Link className="btn s" href={hr(lang,'/contatti')+'?r=preventivo#modulo'}>{t.cta}</Link>
     </nav>
   </>)}
