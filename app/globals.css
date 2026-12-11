@@ -363,3 +363,16 @@ a .fig .img img,.svc:hover .fig .img img{transform:scale(1.04)}
 @keyframes hvzoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 .hv-shot figcaption{position:absolute;left:18px;top:18px;z-index:3;background:#fff;color:var(--ink);font:650 15px var(--f);padding:9px 14px;border-radius:6px;border-left:5px solid var(--hiviz)}
 @media(prefers-reduced-motion:reduce){.hv-shot.on img{animation:none}}
+/* Impegno Green */
+:root{--green:#2f7d4f;--green-soft:#eaf4ec}
+section.green{background:var(--green-soft)}
+section.green .eyebrow{color:var(--green)}
+section.green .eyebrow::before{display:none}
+.leaf{width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:.4em;color:var(--green);flex:none}
+.gpil{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+.gpil .fig{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(4,30,34,.35)}
+.gpil .fig .img{border-radius:0}
+.gpil .fig h3{display:flex;align-items:center;margin:18px 20px 8px}
+.gpil .fig p{margin:0 20px 22px}
+@media(max-width:1100px){.gpil{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.gpil{grid-template-columns:1fr}}
