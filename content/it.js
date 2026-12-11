@@ -28,7 +28,7 @@ const it={
   },
   chi:{
     meta:{title:'Chi siamo',desc:"Matrix Group mette in relazione competenze, professionalità e capacità organizzative in un’unica struttura: mission, vision, obiettivi e valori."},
-    hero:{eyebrow:'Matrix Group',title:['Chi ','siamo'],text:'Connessione, organizzazione e competenza al servizio dei progetti.',alt:'Tre professioniste, una con il casco, consultano i disegni di progetto all’aperto e indicano il cantiere'},
+    hero:{eyebrow:'Matrix Group',title:['Chi ','siamo'],text:'Connessione, organizzazione e competenza al servizio dei progetti.',alt:'Cantiere di restauro in un cortile storico italiano: ponteggio sulla facciata gialla e un operaio al lavoro'},
     s1:{eyebrow:'Una realtà di gruppo',h:"Più professionalità, un’unica struttura.",lead:"Matrix Group mette in relazione competenze, professionalità e capacità organizzative in un’unica struttura. Il suo valore non è la somma di singole attività, ma creare connessioni e dare una direzione comune ai progetti. L’attività diretta si concentra su consulenza e supporto di cantiere, consulenza in materia di salute e sicurezza sul lavoro e progettazione di impianti.",alt:"Due tecnici di Matrix Group con casco e gilet ad alta visibilità in cantiere"},
     mission:'Affiancare imprese, professionisti e committenti con consulenza, organizzazione e competenza, trasformando esigenze tecniche e gestionali in soluzioni concrete.',
     vision:"Riunire professionalità e competenze diverse in un’unica struttura, mantenendo una visione completa del progetto e delle persone che vi lavorano.",

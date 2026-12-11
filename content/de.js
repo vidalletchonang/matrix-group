@@ -29,7 +29,7 @@ const de={
   },
   chi:{
     meta:{title:'Über uns',desc:'Matrix Group vereint Kompetenzen, Fachleute und organisatorische Fähigkeiten in einer Struktur: Mission, Vision, Ziele und Werte.'},
-    hero:{eyebrow:'Matrix Group',title:['Über ','uns'],text:'Verbindung, Organisation und Kompetenz im Dienst der Projekte.',alt:'Drei Fachfrauen, eine mit Schutzhelm, prüfen im Freien Projektpläne und zeigen auf die Baustelle'},
+    hero:{eyebrow:'Matrix Group',title:['Über ','uns'],text:'Verbindung, Organisation und Kompetenz im Dienst der Projekte.',alt:'Restaurierungsbaustelle in einem historischen italienischen Innenhof: Gerüst an der gelben Fassade und ein Arbeiter bei der Arbeit'},
     s1:{eyebrow:'Eine Gruppe',h:'Viele Fachleute, eine Struktur.',lead:'Matrix Group vereint Kompetenzen, Fachleute und organisatorische Fähigkeiten in einer einzigen Struktur. Ihr Wert liegt nicht in der Summe einzelner Tätigkeiten, sondern darin, Verbindungen zu schaffen und Projekten eine gemeinsame Richtung zu geben. Die eigene Tätigkeit konzentriert sich auf Baustellenberatung und -unterstützung, die Beratung im Bereich Gesundheit und Sicherheit am Arbeitsplatz sowie die Anlagenplanung.',alt:"Zwei Techniker von Matrix Group mit Helm und Warnweste auf der Baustelle"},
     mission:'Bauunternehmen, Fachleute und Bauherren mit Beratung, Organisation und Kompetenz zu begleiten und technische wie organisatorische Anforderungen in konkrete Lösungen umzusetzen.',
     vision:'Unterschiedliche Fachleute und Kompetenzen in einer Struktur zu vereinen und dabei das Projekt und die daran arbeitenden Menschen ganzheitlich im Blick zu behalten.',
