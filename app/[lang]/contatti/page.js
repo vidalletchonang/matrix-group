@@ -13,4 +13,4 @@ export default async function Page({params}){const {lang}=await params;const t=d
 <p><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></p>
 <ContactButtons c={t.ct}/>
 <Social label={t.ct.follow}/></div>
-<div><span className="eyebrow">{c.write}</span><ContactForm t={t.form} privacyHref={href(lang,'/privacy')}/></div></div></section></>)}
+<div id="modulo"><span className="eyebrow">{c.write}</span><ContactForm t={t.form} q={t.q} services={[t.footer.cons,t.footer.sic,t.footer.prog,t.footer.san,t.form.services.at(-1)]} privacyHref={href(lang,'/privacy')}/></div></div></section></>)}
