@@ -6,6 +6,7 @@ const en={
   nav:{all:"All services",home:'Home',chi:'About us',servizi:'Services',progetti:'Projects',faq:'FAQ',contatti:'Contact',cta:"Request a quote",open:'Open menu',close:'Close menu',skip:'Skip to content',lang:'Language'},
   hero:{cta1:'Request a call back',cta2:'Our services'},
   video:{play:'Video',pause:'Pause',playL:'Play the video',pauseL:'Pause the video'},
+  r3d:{cubo:"Green cement: materials that respect the environment",casa:"Home solar, designed to measure",cant:"The site grows floor by floor, safely"},
   ct:{"follow": "Follow us", "call": "Call", "sms": "Text", "wa": "WhatsApp", "waL": "Message us on WhatsApp", "msg": "Hello, I would like some information about your services."},
   certs:{"eyebrow": "Certifications", "h": "Certified expertise.", "p": "Specific qualifications for air-conditioning systems and photovoltaic storage systems.", "items": [{"t": "F-GAS certification", "alt": "F-GAS certification logo"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Tesla Powerwall Certified Installer logo"}]},
   cta:{eyebrow:"The first step",title:["Let’s bring ",'order',' to your project.'],text:"Tell us what you need and together we will find the right way forward.",btn:'Request a call back'},

@@ -6,6 +6,7 @@ const fr={
   nav:{all:"Tous les services",home:'Accueil',chi:'Qui sommes-nous',servizi:'Services',progetti:'Projets',faq:'FAQ',contatti:'Contact',cta:"Demander un devis",open:'Ouvrir le menu',close:'Fermer le menu',skip:'Aller au contenu',lang:'Langue'},
   hero:{cta1:'Demander un contact',cta2:'Nos services'},
   video:{play:'Vidéo',pause:'Pause',playL:'Lire la vidéo',pauseL:'Mettre la vidéo en pause'},
+  r3d:{cubo:"Ciment green : des matériaux qui respectent l’environnement",casa:"Photovoltaïque résidentiel conçu sur mesure",cant:"Le chantier monte étage après étage, en sécurité"},
   ct:{"follow": "Suivez-nous", "call": "Appeler", "sms": "SMS", "wa": "WhatsApp", "waL": "Écrivez-nous sur WhatsApp", "msg": "Bonjour, je souhaiterais avoir des informations sur vos services."},
   certs:{"eyebrow": "Certifications", "h": "Des compétences certifiées.", "p": "Des habilitations spécifiques pour les installations de climatisation et les systèmes de stockage photovoltaïque.", "items": [{"t": "Certification F-GAS", "alt": "Logo de la certification F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}]},
   cta:{eyebrow:"Le premier pas",title:['Mettons de ','l’ordre',' dans votre projet.'],text:"Parlez-nous de vos besoins : ensemble, nous trouverons le parcours le plus adapté.",btn:'Demander un contact'},
