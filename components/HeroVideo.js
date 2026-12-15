@@ -1,46 +1,55 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 // Video di sfondo leggero: prima si vede il poster, il video parte solo a pagina caricata.
-// Accetta un solo video (src) oppure una sequenza (clips) riprodotta in ciclo. Ogni elemento della sequenza è:
-//  - una clip video {src, srcSm (versione leggera per schermi piccoli), end (secondi: taglia la clip)}
-//  - oppure una foto {img, imgSm, dur (secondi), label}: compare in dissolvenza con un lento zoom, poi riparte il video.
+// Accetta un solo video (src) oppure una sequenza (clips) in ciclo, montata come un breve film:
+//  - clip video {src, srcSm (versione leggera per schermi piccoli), start (secondo di partenza), dur (secondi mostrati)}
+//  - foto {img, imgSm, dur, label}: compare in dissolvenza con un lento zoom
+// Tra un elemento e l'altro c'è una dissolvenza incrociata: due lettori video si alternano e il prossimo
+// spezzone viene caricato in anticipo, così non si vedono mai schermi neri.
 // Non si carica con "riduci movimento" o "risparmio dati"; si ferma fuori schermo e a scheda nascosta.
 export default function HeroVideo({src,srcSm,clips,poster,t}){
   const list=clips||[{src,srcSm}]
-  const v=useRef(null),user=useRef(false),idx=useRef(0),tm=useRef(null),run=useRef(()=>{})
-  const [on,setOn]=useState(false),[shot,setShot]=useState(-1)
-  const small=()=>window.innerWidth<900
+  const seq=list.length>1
+  const a=useRef(null),b=useRef(null),user=useRef(false),run=useRef({})
+  const [on,setOn]=useState(false),[shot,setShot]=useState(-1),[front,setFront]=useState(0)
   const key=list.map(c=>c.src||c.img).join('|')
-  useEffect(()=>{const el=v.current;if(!el)return
+  useEffect(()=>{const E=[a.current,b.current].filter(Boolean);if(!E.length)return
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)user.current=true
-    let visible=true
-    const vid=c=>c.srcSm&&small()?c.srcSm:c.src
-    const clear=()=>{if(tm.current){clearTimeout(tm.current);tm.current=null}}
-    // mostra l'elemento i della sequenza
-    const show=i=>{idx.current=i;clear();const c=list[i]
-      if(c.img){el.pause();setShot(i);setOn(true);tm.current=setTimeout(next,(c.dur||5)*1000);return}
-      if(el.getAttribute('src')!==vid(c))el.src=vid(c)
-      el.play().then(()=>setShot(-1)).catch(()=>{})}
-    const next=()=>{if(list.length<2){el.currentTime=0;el.play().catch(()=>{});return}show((idx.current+1)%list.length)}
-    const sync=()=>{if(!list[idx.current].img)setOn(!el.paused)}
-    const cap=()=>{const e=list[idx.current].end;if(e&&el.currentTime>=e)next()}
-    el.addEventListener('play',sync);el.addEventListener('pause',sync);el.addEventListener('ended',next);el.addEventListener('timeupdate',cap)
-    const go=()=>{if(user.current||!visible||document.hidden)return;show(idx.current)}
-    const stop=()=>{clear();el.pause();if(list[idx.current].img)setOn(false)}
+    const small=()=>window.innerWidth<900,url=c=>c.srcSm&&small()?c.srcSm:c.src
+    let visible=true,idx=0,cur=0,tm=null,tm2=null,going=false
+    const clear=()=>{clearTimeout(tm);clearTimeout(tm2);tm=tm2=null}
+    const load=(el,c)=>{if(!c||c.img||!el)return;if(el.getAttribute('src')!==url(c)){el.src=url(c);el.preload='auto'}
+      const s=c.start||0;if(Math.abs(el.currentTime-s)>0.3){try{el.currentTime=s}catch{}}}
+    const nextOf=i=>(i+1)%list.length
+    // prepara nel lettore nascosto il prossimo spezzone video
+    const prep=i=>{let j=nextOf(i);while(list[j].img&&j!==i)j=nextOf(j);if(!list[j].img&&E[1])load(E[1-cur],list[j])}
+    const show=i=>{idx=i;clear();const c=list[i]
+      if(c.img){setShot(i);setOn(true);tm=setTimeout(()=>{E.forEach(e=>e.pause())},1000);prep(i);tm2=setTimeout(()=>show(nextOf(i)),(c.dur||3)*1000);return}
+      const el=seq&&E[1]?E[1-cur]:E[0]
+      load(el,c)
+      el.play().then(()=>{if(idx!==i)return
+        cur=E.indexOf(el);setFront(cur);setShot(-1);setOn(true)
+        tm=setTimeout(()=>{E.forEach(e=>{if(e!==el)e.pause()});prep(i)},900)
+        if(seq)tm2=setTimeout(()=>show(nextOf(i)),(c.dur||4)*1000)
+      }).catch(()=>{})}
+    const go=()=>{if(user.current||!visible||document.hidden||going)return;going=true;show(idx)}
+    const stop=()=>{going=false;clear();E.forEach(e=>e.pause());setOn(false)}
     run.current={go,stop}
+    if(!seq)E[0].addEventListener('ended',()=>{E[0].currentTime=0;E[0].play().catch(()=>{})})
     const start=()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,800))
     if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true})
     const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)go();else stop()})
-    io.observe(el)
+    io.observe(E[0])
     const vis=()=>{if(document.hidden)stop();else go()}
     document.addEventListener('visibilitychange',vis)
-    return()=>{clear();io.disconnect();document.removeEventListener('visibilitychange',vis);el.removeEventListener('play',sync);el.removeEventListener('pause',sync);el.removeEventListener('ended',next);el.removeEventListener('timeupdate',cap)}
+    return()=>{clear();io.disconnect();document.removeEventListener('visibilitychange',vis)}
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[key])
-  function toggle(){if(on){user.current=true;run.current.stop();setOn(false)}else{user.current=false;run.current.go()}}
+  function toggle(){if(on){user.current=true;run.current.stop()}else{user.current=false;run.current.go()}}
   const photos=list.map((c,i)=>[c,i]).filter(([c])=>c.img)
   return(<>
-    <video ref={v} className="bg" poster={poster} muted playsInline preload="none" aria-hidden="true"/>
+    <video ref={a} className={`bg hv${front===0?' on':''}`} poster={poster} muted playsInline preload="none" aria-hidden="true"/>
+    {seq&&<video ref={b} className={`bg hv${front===1?' on':''}`} muted playsInline preload="none" aria-hidden="true"/>}
     {photos.map(([c,i])=><figure key={c.img} className={`bg hv-shot${shot===i?' on':''}`} aria-hidden="true">
       <img src={c.img} srcSet={c.imgSm?`${c.imgSm} 720w, ${c.img} 1600w`:undefined} sizes="100vw" alt="" loading="lazy" decoding="async"/>
       {c.label&&<figcaption>{c.label}</figcaption>}</figure>)}
