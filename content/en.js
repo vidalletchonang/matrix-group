@@ -68,7 +68,7 @@ const en={
     s1:{eyebrow:'Areas of work',h:'Every site is different. The method stays the same.',lead:'From a single residential building to a manufacturing company: we adapt to the context, the people and the responsibilities of each project.'},
     items:[
       {t:'Residential building',p:'New builds and work on residential buildings: phase planning, organisation of works and operational coordination.',alt:'Residential building under construction'},
-      {t:'Structures and reinforced concrete',p:'Support during structural phases, where work sequences and safety are most sensitive.',alt:'Placing reinforcing steel'},
+      {t:'Structures and works in green cement',p:'Support during structural phases, where work sequences and safety are most sensitive.',alt:'Placing reinforcing steel'},
       
       {t:'Renovation and refurbishment',p:'Work on existing buildings, with attention to work at height and interferences.',alt:'Workers on scaffolding'},
       {t:'Companies and production sites',p:'Company safety consulting: risk assessment, procedures, training and RSPP service.',alt:'Safety helmet hanging in an industrial setting'},

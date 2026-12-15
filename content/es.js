@@ -68,7 +68,7 @@ const es={
     s1:{eyebrow:'Ámbitos de actuación',h:'Cada obra es diferente. El método se mantiene.',lead:'Desde un único edificio residencial hasta una empresa productiva: nos adaptamos al contexto, a las personas y a las responsabilidades de cada proyecto.'},
     items:[
       {t:'Edificación residencial',p:'Obra nueva e intervenciones en edificios residenciales: planificación de fases, organización de los trabajos y coordinación operativa.',alt:'Edificio residencial en construcción'},
-      {t:'Estructuras y hormigón armado',p:'Apoyo en las fases estructurales, donde las secuencias de trabajo y la seguridad son más delicadas.',alt:'Colocación de armaduras de acero'},
+      {t:'Estructuras y obras en cemento green',p:'Apoyo en las fases estructurales, donde las secuencias de trabajo y la seguridad son más delicadas.',alt:'Colocación de armaduras de acero'},
       
       {t:'Rehabilitaciones y reformas',p:'Intervenciones en edificios existentes, con especial atención a los trabajos en altura y a las interferencias.',alt:'Trabajadores en andamios'},
       {t:'Empresas y entornos productivos',p:'Consultoría en seguridad de la empresa: evaluación de riesgos, procedimientos, formación y servicio de RSPP.',alt:'Casco de protección colgado en un entorno industrial'},

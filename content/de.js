@@ -68,7 +68,7 @@ const de={
     s1:{eyebrow:'Tätigkeitsbereiche',h:'Jede Baustelle ist anders. Die Methode bleibt.',lead:'Vom einzelnen Wohngebäude bis zum Produktionsbetrieb: Wir passen uns dem Kontext, den Menschen und den Verantwortlichkeiten jedes Projekts an.'},
     items:[
       {t:'Wohnungsbau',p:'Neubauten und Maßnahmen an Wohngebäuden: Phasenplanung, Organisation der Arbeiten und operative Koordination.',alt:'Wohngebäude im Bau'},
-      {t:'Tragwerke und Stahlbeton',p:'Unterstützung in den Rohbauphasen, in denen Arbeitsabläufe und Sicherheit besonders sensibel sind.',alt:'Verlegen von Bewehrungsstahl'},
+      {t:'Tragwerke und Bauwerke aus grünem Zement',p:'Unterstützung in den Rohbauphasen, in denen Arbeitsabläufe und Sicherheit besonders sensibel sind.',alt:'Verlegen von Bewehrungsstahl'},
       
       {t:'Sanierung und Umbau',p:'Arbeiten an Bestandsgebäuden, mit besonderem Augenmerk auf Arbeiten in der Höhe und Überschneidungen.',alt:'Arbeiter auf einem Gerüst'},
       {t:'Unternehmen und Produktionsstätten',p:'Beratung zur betrieblichen Sicherheit: Gefährdungsbeurteilung, Verfahren, Schulung und RSPP-Dienst.',alt:'Schutzhelm in einer Industrieumgebung'},

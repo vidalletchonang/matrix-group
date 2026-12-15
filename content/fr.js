@@ -68,7 +68,7 @@ const fr={
     s1:{eyebrow:'Domaines d’intervention',h:'Chaque chantier est différent. La méthode reste.',lead:'Du simple bâtiment résidentiel à l’entreprise de production : nous nous adaptons au contexte, aux personnes et aux responsabilités de chaque projet.'},
     items:[
       {t:'Bâtiment résidentiel',p:'Constructions neuves et interventions sur des bâtiments résidentiels : planification des phases, organisation des travaux et coordination opérationnelle.',alt:'Bâtiment résidentiel en construction'},
-      {t:'Structures et béton armé',p:'Accompagnement pendant les phases de gros œuvre, où les séquences de travail et la sécurité sont les plus délicates.',alt:'Pose des armatures en acier'},
+      {t:'Structures et ouvrages en ciment green',p:'Accompagnement pendant les phases de gros œuvre, où les séquences de travail et la sécurité sont les plus délicates.',alt:'Pose des armatures en acier'},
       
       {t:'Réhabilitations et rénovations',p:'Interventions sur des bâtiments existants, avec une attention particulière aux travaux en hauteur et aux interférences.',alt:'Ouvriers travaillant sur des échafaudages'},
       {t:'Entreprises et sites de production',p:'Conseil en sécurité de l’entreprise : évaluation des risques, procédures, formation et service de RSPP.',alt:'Casque de protection suspendu dans un environnement industriel'},
