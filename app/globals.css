@@ -385,3 +385,9 @@ section.green .eyebrow::before{display:none}
 .seg label:has(input:focus-visible){outline:3px solid var(--hiviz);outline-offset:2px}
 #modulo{scroll-margin-top:110px}
 .btn.s{white-space:nowrap}
+/* Video della Home: due lettori che si alternano in dissolvenza, con un lento avvicinamento e colori uniformi */
+.hero video.hv{opacity:0;transition:opacity .9s ease;filter:saturate(1.06) contrast(1.04) brightness(.98)}
+.hero video.hv.on{opacity:1;animation:hvdrift 4s ease-out both}
+@keyframes hvdrift{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+.hero figure.hv-shot{z-index:0}
+@media(prefers-reduced-motion:reduce){.hero video.hv.on{animation:none}}
