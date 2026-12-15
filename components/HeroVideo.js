@@ -7,15 +7,16 @@ import {useEffect,useRef,useState} from 'react'
 // Tra un elemento e l'altro c'è una dissolvenza incrociata: due lettori video si alternano e il prossimo
 // spezzone viene caricato in anticipo, così non si vedono mai schermi neri.
 // Non si carica con "riduci movimento" o "risparmio dati"; si ferma fuori schermo e a scheda nascosta.
-export default function HeroVideo({src,srcSm,clips,poster,t}){
-  const list=clips||[{src,srcSm}]
+export default function HeroVideo({src,srcSm,srcLg,clips,poster,t}){
+  const list=clips||[{src,srcSm,srcLg}]
   const seq=list.length>1
   const a=useRef(null),b=useRef(null),user=useRef(false),run=useRef({})
   const [on,setOn]=useState(false),[shot,setShot]=useState(-1),[front,setFront]=useState(0)
   const key=list.map(c=>c.src||c.img).join('|')
   useEffect(()=>{const E=[a.current,b.current].filter(Boolean);if(!E.length)return
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)user.current=true
-    const small=()=>window.innerWidth<900,url=c=>c.srcSm&&small()?c.srcSm:c.src
+    // misura del video in base ai pixel reali dello schermo: nitido sugli schermi grandi, leggero sui telefoni
+    const px=()=>window.innerWidth*Math.min(window.devicePixelRatio||1,2),url=c=>c.srcLg&&px()>1500?c.srcLg:c.srcSm&&px()<=1000?c.srcSm:c.src
     let visible=true,idx=0,cur=0,tm=null,tm2=null,going=false
     const clear=()=>{clearTimeout(tm);clearTimeout(tm2);tm=tm2=null}
     const load=(el,c)=>{if(!c||c.img||!el)return;if(el.getAttribute('src')!==url(c)){el.src=url(c);el.preload='auto'}
