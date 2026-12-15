@@ -4,7 +4,10 @@ import {useEffect} from 'react'
 // Movimento leggero del sito (nessuna libreria):
 // - gli elementi compaiono con una breve dissolvenza quando entrano nello schermo, a cascata tra fratelli;
 // - la linea dei "4 passi" si riempie in sequenza;
-// - l'intestazione diventa più compatta quando si scorre.
+// - l'intestazione diventa più compatta quando si scorre;
+// - i titoli delle sezioni salgono parola per parola;
+// - le foto si muovono leggermente al di sotto del loro riquadro (parallasse) mentre si scorre;
+// - i numeri (elementi con data-count) contano fino al loro valore.
 // Con "riduci movimento" attivo, o senza JavaScript, tutto resta visibile e fermo.
 const SEL=['section h2','.fig','.places>*','section .lead','.svc','.gal article','.card','.steps>div','.vals>div','.feat figure','.certs li','.lst li','.faq details','.box','.grid2>.img','.grid2>div>.img','.dg','.ctbtns','form'].join(',')
 export default function Motion(){
@@ -42,6 +45,21 @@ export default function Motion(){
       el.style.setProperty('--d',`${i*70}ms`)
       el.classList.add('rv');io.observe(el)
     })
+    // titoli: ogni parola sale da sotto una maschera, a cascata
+    els.filter(el=>el.matches('section h2')&&el.classList.contains('rv')&&!el.dataset.split).forEach(h=>{let n=0
+      const walk=node=>[...node.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const fr=document.createDocumentFragment()
+        parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t));return}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.textContent=t;i.style.setProperty('--i',n++);o.appendChild(i);fr.appendChild(o)})
+        c.replaceWith(fr)}else if(c.nodeType===1&&!c.classList.contains('wd'))walk(c)})
+      walk(h);h.dataset.split='1';h.classList.add('split')})
+    // parallasse leggera sulle foto (solo quelle visibili, un calcolo per fotogramma)
+    const par=[...document.querySelectorAll('.fig .img img,.grid2 .img img,.feat figure img,.band>.img img,.band>img,.c3d video')].filter(i=>!i.closest('.hero,.pin,.qs'))
+    let praf=0;const pdraw=()=>{praf=0;const h=window.innerHeight;par.forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)return;const k=((r.top+r.height/2)-h/2)/h;i.style.translate=`0 ${(k*-26).toFixed(1)}px`})}
+    const pon=()=>{if(!praf)praf=requestAnimationFrame(pdraw)}
+    if(par.length){par.forEach(i=>i.classList.add('px'));pdraw();window.addEventListener('scroll',pon,{passive:true});offs.push(()=>window.removeEventListener('scroll',pon))}
+    // numeri che contano
+    const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now()
+      const st=t=>{const k=Math.min((t-t0)/1400,1),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString();if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6})
+    document.querySelectorAll('[data-count]').forEach(el=>cnt.observe(el));offs.push(()=>cnt.disconnect())
     const steps=document.querySelector('.steps')
     if(steps){steps.classList.add('draw');const so=new IntersectionObserver(([e])=>{if(e.isIntersecting){steps.classList.add('go');so.disconnect()}},{threshold:.35});so.observe(steps)}
     return()=>{io.disconnect();offs.forEach(f=>f());window.removeEventListener('scroll',onScroll)}
