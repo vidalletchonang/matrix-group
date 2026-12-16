@@ -2,7 +2,7 @@
    Bianco carta, petrolio del logo, giallo alta visibilità (come i DPI di cantiere).
    Un solo carattere, Archivo, usato in due larghezze: stretto per i titoli, normale per il testo. */
 :root{
-  --bg:#FFFFFF;--surface:#F1F4F4;--ink:#0F2427;--mute:#3D5155;--line:#D5DEDF;
+  --bg:#FFFFFF;--surface:#F1F4F4;--ink:#0F2427;--mute:#1E3236;--line:#D5DEDF;
   --brand:#024345;--deep:#06343A;--hiviz:#FFC72C;--hiviz-d:#E8AE00;
   --acc:var(--brand);--accink:#fff;--panel:var(--surface);
   --ov:rgba(4,30,34,.88);
@@ -10,7 +10,7 @@
   --rad:10px;color-scheme:light;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:110px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--f);font-stretch:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 18px/1.65 var(--f);font-stretch:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4{font-family:var(--f);font-stretch:82%;font-weight:760;margin:0;line-height:1.08;letter-spacing:-.005em;word-spacing:.12em;text-wrap:balance}
 em{font-style:normal;color:inherit}
 a{color:inherit}:focus-visible{outline:3px solid var(--hiviz);outline-offset:3px;border-radius:4px}
@@ -137,7 +137,7 @@ h2{font-size:clamp(2.1rem,4.2vw,3.4rem);margin-bottom:18px;max-width:20ch}
 form{display:grid;gap:14px;max-width:500px}
 input,select,textarea{font:inherit;font-size:17px;padding:13px 14px;background:#fff;color:var(--ink);border:1.5px solid #B9C7C9;border-radius:8px;width:100%;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(2,67,69,.15)}
-input::placeholder,textarea::placeholder{color:#6A7C7F}
+input::placeholder,textarea::placeholder{color:#4E6266}
 textarea{resize:vertical}
 form .btn{justify-self:start}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--mute)}.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brand)}.chk a{color:var(--brand);font-weight:600}
