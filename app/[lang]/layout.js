@@ -5,7 +5,11 @@ import {SITE,SOCIAL} from '../../lib/site'
 import {LANGS,dict,href,BASE} from '../../lib/i18n'
 import {WaFloat,Social} from '../../components/ui'
 import Motion from '../../components/Motion'
+import Premium from '../../components/Premium'
 import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import 'lenis/dist/lenis.css'
 import '../globals.css'
 
 export function generateStaticParams(){return LANGS.map(lang=>({lang}))}
@@ -31,12 +35,12 @@ export default async function Root({children,params}){const {lang}=await params;
 <div className="topbar"><div className="w"><span>{t.top}</span><span><a href={`tel:${tel}`}>{SITE.tel}</a> · <a href={`https://wa.me/${tel.replace('+','')}`} target="_blank" rel="noopener">WhatsApp</a> · <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></span></div></div>
 <header><div className="w"><Link className="logo" href={href(lang,'/')} aria-label="Matrix Group, home"><img src="/logo.svg" alt="Matrix Group" width="1885" height="640"/></Link><Nav t={t.nav} lang={lang} sv={[['/servizi/consulenza-cantiere',t.footer.cons],['/servizi/sicurezza-rspp',t.footer.sic],['/servizi/progettazione-impianti',t.footer.prog],['/servizi/sanificazione-aria',t.footer.san]]}/></div></header>
 <main id="main">{children}</main>
-<footer><div className="w"><div className="cols">
+<footer><div className="w"><p className="fbig" aria-hidden="true">{f.tag.split(/,\s*/).map((x,i)=>i?<em key={i}>{x}</em>:<span key={i}>{x}, </span>)}</p><div className="cols">
 <div><img className="flogo" src="/logo-dark.svg" alt="Matrix Group" width="1885" height="640"/><p>{f.tag}<br/>{SITE.addr}</p><Social label={t.ct.follow}/></div>
 <div><h4>{f.servizi}</h4><Link href={href(lang,'/servizi/consulenza-cantiere')}>{f.cons}</Link><Link href={href(lang,'/servizi/sicurezza-rspp')}>{f.sic}</Link><Link href={href(lang,'/servizi/progettazione-impianti')}>{f.prog}</Link><Link href={href(lang,'/servizi/sanificazione-aria')}>{f.san}</Link><Link href={href(lang,'/progetti')}>{f.ambiti}</Link></div>
 <div><h4>{f.azienda}</h4><Link href={href(lang,'/chi-siamo')}>{f.chi}</Link><Link href={href(lang,'/chi-siamo')+'#valori'}>{f.valori}</Link><Link href={href(lang,'/faq')}>{f.faq}</Link></div>
 <div><h4>{f.contatti}</h4><Link href={href(lang,'/contatti')}>{f.scrivi}</Link><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={`tel:${tel}`}>{t.ct.call}: {SITE.tel}</a><a href={`https://wa.me/${tel.replace('+','')}`} target="_blank" rel="noopener">WhatsApp</a><a href={`sms:${tel}`}>{t.ct.sms}</a></div>
 </div><div className="cp"><span>© 2026 {SITE.name} · {f.piva} {SITE.piva} · {f.sede}: {SITE.addr}</span><span><Link href={href(lang,'/privacy')}>{f.privacy}</Link> · <Link href={href(lang,'/cookie-policy')}>{f.cookie}</Link></span></div></div></footer>
 <WaFloat c={t.ct}/>
-<div id="sprog" aria-hidden="true"/><Motion/>
+<div id="sprog" aria-hidden="true"/><Premium/><Motion/>
 </body></html>)}
