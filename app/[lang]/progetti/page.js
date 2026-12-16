@@ -1,8 +1,9 @@
 import {Hero,Photo,Cta,Fig} from '../../../components/ui'
 import {PX} from '../../../lib/site'
 import {dict,meta} from '../../../lib/i18n'
-// Ogni foto compare una sola volta nel sito: qui copertura e accumulo (indici di prog.real.items)
-const REALG=[[0,'copertura'],[1,'accumulo']]
+// Ogni foto compare una sola volta nel sito: qui copertura e ponteggio (indici di prog.real.items);
+// l'accumulo è in Home accanto alle certificazioni, il fotovoltaico nel video della Home
+const REALG=[[0,'copertura'],[3,'impalcatura']]
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang).prog;return meta(lang,'/progetti',t.meta.title,t.meta.desc)}
 export default async function Page({params}){const {lang}=await params;const t=dict(lang);const p=t.prog
   return(<>
