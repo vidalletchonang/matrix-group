@@ -5,8 +5,10 @@ import {E,href} from '../lib/i18n'
 const u=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=66`
 // id = chiave di REAL (foto reale in /public) oppure id Unsplash
 function img(id,big){
-  if(id.startsWith('https://images.pexels.com/')){const w=n=>id.replace(/w=\d+/,'w='+n) // foto Pexels: più misure, il browser sceglie
-    return big?{src:w(1600),srcSet:`${w(800)} 800w, ${w(1600)} 1600w, ${w(2200)} 2200w`}:{src:w(1024),srcSet:`${w(640)} 640w, ${w(1024)} 1024w, ${w(1600)} 1600w`}}
+  // foto Pexels: formato WebP (più nitido a parità di peso) e misure fino a 3200 px, così anche gli schermi ad alta densità
+  // (Retina, telefoni recenti) ricevono un'immagine nitida; il browser sceglie da solo la misura giusta
+  if(id.startsWith('https://images.pexels.com/')){const w=n=>id.replace(/w=\d+/,'w='+n)+'&fm=webp'
+    return big?{src:w(1920),srcSet:`${w(960)} 960w, ${w(1600)} 1600w, ${w(2400)} 2400w, ${w(3200)} 3200w`}:{src:w(1280),srcSet:`${w(640)} 640w, ${w(1024)} 1024w, ${w(1600)} 1600w, ${w(2048)} 2048w`}}
   if(id.startsWith('/')||id.startsWith('http'))return{src:id} // immagine singola (in /public o su un sito del gruppo)
   const r=REAL[id]
   if(r)return{src:`/${id}-${big?1600:720}.webp`,srcSet:`/${id}-720.webp ${r[0]}w, /${id}-1600.webp ${r[1]}w`}
