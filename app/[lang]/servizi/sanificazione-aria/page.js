@@ -2,11 +2,12 @@ import {Hero,Photo,Cta,List,Fig} from '../../../../components/ui'
 import HeroVideo from '../../../../components/HeroVideo'
 import {dict,meta} from '../../../../lib/i18n'
 import {PX,VID} from '../../../../lib/site'
-// Sanificazione dell'aria con il sistema UVCAT (Polycykle): dati da brochure, manuale e rapporti di prova
+// Geotermia, pannelli solari e purificazione dell'aria (sistema UVCAT, Polycykle: dati da brochure, manuale e rapporti di prova)
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang).san;return meta(lang,'/servizi/sanificazione-aria',t.meta.title,t.meta.desc)}
 export default async function Page({params}){const {lang}=await params;const t=dict(lang);const s=t.san
   return(<>
 <Hero h={s.hero} t={t} lang={lang}><HeroVideo {...VID.sanificazione} t={t.video}/></Hero>
+<section className="soft"><div className="w"><span className="eyebrow">{s.geo.eyebrow}</span><h2>{s.geo.h}</h2><p className="lead">{s.geo.lead}</p><div className="grid2">{s.geo.items.map(([a,b,alt],i)=><Fig key={a} id={PX.geo[i]}><h3>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
 <section><div className="w grid2 top"><div><span className="eyebrow">{s.s1.eyebrow}</span><h2>{s.s1.h}</h2><p className="lead">{s.s1.lead}</p>
 <div className="tech">{s.s1.items.map(([a,b])=><div className="card" key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></div>
 <div><Photo id="/uvcat-ufficio.avif" alt={s.s1.alt} ratio="7/5"/><div className="box" style={{marginTop:24}}><p>{s.s1.note}</p></div></div></div></section>
