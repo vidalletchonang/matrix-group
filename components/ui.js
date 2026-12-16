@@ -22,6 +22,7 @@ export function Hero({h,img:id,pos,big,t,lang,children}){
     {id&&<img className="bg" {...img(id,true)} sizes="100vw" alt={h.alt||''} fetchPriority="high" style={pos?{objectPosition:pos}:undefined}/>}
     {children}
     <div className="in">{h.eyebrow&&<span className="eyebrow light">{h.eyebrow}</span>}<h1>{E(h.title)}</h1>{h.text&&<p>{h.text}</p>}
+      {big&&<span className="scue" aria-hidden="true"><i/></span>}
       {big&&<div className="ctas"><Link className="btn" href={href(lang,'/contatti')+'?r=preventivo#modulo'}>{t.q.btn}</Link><Link className="btn o" href={href(lang,'/servizi')}>{t.hero.cta2}</Link></div>}</div>
   </div>)}
 
