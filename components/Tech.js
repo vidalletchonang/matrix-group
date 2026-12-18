@@ -1,5 +1,6 @@
 'use client'
 import {useEffect} from 'react'
+import {usePathname} from 'next/navigation'
 // Animazioni "tecnologiche" della firma visiva Matrix (leggere, senza librerie):
 // 1. rete di punti luminosi collegati sopra la foto/video d'apertura (la "connessione" tra competenze), reagisce al puntatore;
 // 2. sfera 3D di punti verdi che ruota nel piè di pagina (la visione Green, una rete unica);
@@ -7,6 +8,7 @@ import {useEffect} from 'react'
 // 4. occhielli che si "decodificano" come su uno schermo quando compaiono.
 // Tutto si ferma fuori schermo e a scheda nascosta; con "riduci movimento" non parte nulla.
 export default function Tech(){
+  const path=usePathname()
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
     const offs=[],fine=window.matchMedia('(pointer:fine)').matches,DPR=Math.min(window.devicePixelRatio||1,2)
@@ -68,5 +70,5 @@ export default function Tech(){
         if(k<1)requestAnimationFrame(st);else nodes.forEach(([n,s])=>n.textContent=s)};requestAnimationFrame(st)}),{threshold:.8})
     document.querySelectorAll('main .eyebrow').forEach(el=>io.observe(el));offs.push(()=>io.disconnect())
     return()=>offs.forEach(f=>f())
-  },[])
+  },[path])
   return null}
