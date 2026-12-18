@@ -47,7 +47,7 @@ export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.
 export function Pin({t,lang,imgs}){const n=t.svc.length
   return(<section className="pin" id="pin" style={{'--n':n}}><div className="pin-track"><div className="pin-sticky"><div className="pin-stage">
     {t.svc.map((s,i)=><article className="pcard" key={s.t} style={{zIndex:i+1}}>
-      <img {...img(imgs[i],true)} sizes="100vw" alt="" loading={i?'lazy':'eager'} decoding="async"/>
+      <img {...img(imgs[i],true)} sizes="100vw" alt="" loading="lazy" decoding="async"/>
       <div className="pbody"><span className="pno">{String(i+1).padStart(2,'0')}<small>/{String(n).padStart(2,'0')}</small></span>
         <h3>{s.t}</h3><p>{s.p}</p><div className="ptags">{s.c.map(x=><span key={x}>{x}</span>)}</div>
         <Link className="pmore" href={href(lang,SV[i])}>{t.more}</Link></div>

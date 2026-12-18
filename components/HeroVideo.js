@@ -7,14 +7,20 @@ import {useEffect,useRef,useState} from 'react'
 // Tra un elemento e l'altro c'è una dissolvenza incrociata: due lettori video si alternano e il prossimo
 // spezzone viene caricato in anticipo, così non si vedono mai schermi neri.
 // Non si carica con "riduci movimento" o "risparmio dati"; si ferma fuori schermo e a scheda nascosta.
-export default function HeroVideo({src,srcSm,srcLg,clips,poster,t}){
+// Il poster è una vera immagine con più misure (WebP): il telefono scarica la versione piccola, il computer quella nitida.
+// lazy: per i video più in basso nella pagina (il poster si carica solo quando ci si avvicina)
+const pexW=(u,w)=>u.replace(/([?&])w=\d+/,'$1w='+w)+(u.includes('fm=')?'':'&fm=webp')
+const posterSet=u=>u&&u.includes('images.pexels.com')?{src:pexW(u,1280),srcSet:[640,960,1280,1920].map(w=>pexW(u,w)+' '+w+'w').join(', ')}:{src:u}
+export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy}){
   const list=clips||[{src,srcSm,srcLg}]
   const seq=list.length>1
   const a=useRef(null),b=useRef(null),user=useRef(false),run=useRef({})
   const [on,setOn]=useState(false),[shot,setShot]=useState(-1),[front,setFront]=useState(0)
   const key=list.map(c=>c.src||c.img).join('|')
   useEffect(()=>{const E=[a.current,b.current].filter(Boolean);if(!E.length)return
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)user.current=true
+    const cn=navigator.connection
+    // connessione lenta o risparmio dati: resta l'immagine (il video si può sempre avviare col pulsante)
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||cn?.saveData||/(^|-)2g|3g/.test(cn?.effectiveType||''))user.current=true
     // misura del video in base ai pixel reali dello schermo: nitido sugli schermi grandi, leggero sui telefoni
     const px=()=>window.innerWidth*Math.min(window.devicePixelRatio||1,2),url=c=>c.srcLg&&px()>1500?c.srcLg:c.srcSm&&px()<=1000?c.srcSm:c.src
     let visible=true,idx=0,cur=0,tm=null,tm2=null,going=false
@@ -49,8 +55,9 @@ export default function HeroVideo({src,srcSm,srcLg,clips,poster,t}){
   function toggle(){if(on){user.current=true;run.current.stop()}else{user.current=false;run.current.go()}}
   const photos=list.map((c,i)=>[c,i]).filter(([c])=>c.img)
   return(<>
-    <video ref={a} className={`bg hv${front===0?' on':''}`} poster={poster} muted playsInline preload="none" aria-hidden="true"/>
-    {seq&&<video ref={b} className={`bg hv${front===1?' on':''}`} muted playsInline preload="none" aria-hidden="true"/>}
+    {poster&&<img className="bg hv-poster" {...posterSet(poster)} sizes="100vw" alt="" aria-hidden="true" decoding="async" {...(lazy?{loading:'lazy'}:{fetchPriority:'high'})}/>}
+    <video ref={a} className={`bg hv${front===0&&on?' on':''}`} muted playsInline preload="none" aria-hidden="true"/>
+    {seq&&<video ref={b} className={`bg hv${front===1&&on?' on':''}`} muted playsInline preload="none" aria-hidden="true"/>}
     {photos.map(([c,i])=><figure key={c.img} className={`bg hv-shot${shot===i?' on':''}`} aria-hidden="true">
       <img src={c.img} srcSet={c.imgSm?`${c.imgSm} 720w, ${c.img} 1600w`:undefined} sizes="100vw" alt="" loading="lazy" decoding="async"/>
       {c.label&&<figcaption>{c.label}</figcaption>}</figure>)}
