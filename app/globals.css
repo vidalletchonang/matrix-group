@@ -673,3 +673,4 @@ footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}body{overflow
 .case-pts h3{font-size:1.25rem;margin:8px 0 6px}
 .case-pts p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
 @media(max-width:980px){.case-pts{grid-template-columns:1fr}}
+.certs li img[src$=".svg"]{border-radius:50%}
