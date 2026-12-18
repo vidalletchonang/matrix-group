@@ -27,6 +27,6 @@ export default async function Home({params}){const {lang}=await params;const t=d
 <section><div className="w"><span className="eyebrow">{h.steps.eyebrow}</span><h2>{h.steps.h}</h2><div className="steps pics">{h.steps.items.map(([a,b],i)=><div key={a}><Fig id={PX.steps[i]}/><h3>{a}</h3><p>{b}</p></div>)}</div></div></section>
 <section className="soft"><div className="w feat"><div><span className="eyebrow">{h.real.eyebrow}</span><h2>{h.real.h}</h2><p className="lead">{h.real.lead}</p><Link className="more" href={href(lang,'/progetti')}>{h.real.link}</Link><Certs c={t.certs} compact/></div>
 <figure><Photo id="accumulo" alt={t.prog.real.items[1].alt}/><figcaption>{t.prog.real.items[1].t}</figcaption></figure></div></section>
-<section className="band"><HeroVideo {...VID.band} t={t.video}/><div className="w"><span className="eyebrow light">{h.band.eyebrow}</span><h2>{h.band.h}</h2><p>{h.band.p}</p><Link className="btn" href={href(lang,'/servizi/sicurezza-rspp')}>{h.band.btn}</Link></div></section>
+<section className="band"><HeroVideo {...VID.band} t={t.video} lazy/><div className="w"><span className="eyebrow light">{h.band.eyebrow}</span><h2>{h.band.h}</h2><p>{h.band.p}</p><Link className="btn" href={href(lang,'/servizi/sicurezza-rspp')}>{h.band.btn}</Link></div></section>
 <Slides items={h.why.items} imgs={PX.why} eyebrow={h.why.eyebrow} h={h.why.h} sl={t.sl}/>
 <Cta t={t} lang={lang}/></>)}
