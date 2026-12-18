@@ -38,7 +38,7 @@ export default function Motion(){
       if(still)return;const vo=new IntersectionObserver(([e])=>e.isIntersecting?play():stop());vo.observe(q);offs.push(()=>{vo.disconnect();stop()})})
     if(still)return()=>{offs.forEach(f=>f());window.removeEventListener('scroll',onScroll)}
     // solo l'elemento più esterno si anima (niente doppie animazioni dentro una card già animata)
-    const all=new Set([...document.querySelectorAll(SEL)].filter(el=>!el.closest('.hero,.pin,.qs,.mq')&&!el.matches('.band>.img,.band>img')))
+    const all=new Set([...document.querySelectorAll(SEL)].filter(el=>!el.closest('.hero,.pin,.qs,.mq,.chap')&&!el.matches('.band>.img,.band>img')))
     const els=[...all].filter(el=>{let p=el.parentElement;while(p){if(all.has(p))return false;p=p.parentElement}return true})
     const vh=window.innerHeight
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08})

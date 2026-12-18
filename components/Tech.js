@@ -49,6 +49,10 @@ export default function Tech(){
         el.style.setProperty('--gx',`${(x+.5)*100}%`);el.style.setProperty('--gy',`${(y+.5)*100}%`);el.classList.add('tilt')}
       const ml=e=>{const el=e.currentTarget;el.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';el.style.transform='';el.classList.remove('tilt')}
       els.forEach(el=>{el.addEventListener('mousemove',mm);el.addEventListener('mouseleave',ml)});offs.push(()=>els.forEach(el=>{el.removeEventListener('mousemove',mm);el.removeEventListener('mouseleave',ml)}))}
+    // 5. capitoli a tutto schermo: l'immagine attiva dipende da quanto si è scorso nella sezione
+    document.querySelectorAll('section.chap').forEach(sec=>{const it=[...sec.querySelectorAll('.chap-i')];let cur=0
+      const on=()=>{const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-window.innerHeight),0),.9999),i=Math.floor(p*it.length);if(i!==cur){it[cur].classList.remove('on');it[i].classList.add('on');cur=i}}
+      window.addEventListener('scroll',on,{passive:true});on();offs.push(()=>window.removeEventListener('scroll',on))})
     // 4. occhielli che si decodificano
     const CH='01<>/#%&=+ABCDEFGHKLMNPRSTVXZ'
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target)

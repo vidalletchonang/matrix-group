@@ -15,8 +15,8 @@ function img(id,big){
   return big?{src:u(id,1600),srcSet:`${u(id,800)} 800w, ${u(id,1600)} 1600w, ${u(id,2200)} 2200w`}:{src:u(id,1024),srcSet:`${u(id,640)} 640w, ${u(id,1024)} 1024w, ${u(id,1600)} 1600w`}
 }
 
-export function Photo({id,alt,className='img',eager,ratio,sizes='(max-width:820px) 100vw, 50vw'}){
-  return(<div className={className} style={ratio?{aspectRatio:ratio}:undefined}><img {...img(id)} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/></div>)}
+export function Photo({id,alt,className='img',eager,ratio,big,sizes='(max-width:820px) 100vw, 50vw'}){
+  return(<div className={className} style={ratio?{aspectRatio:ratio}:undefined}><img {...img(id,big)} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/></div>)}
 
 // h = sezione hero del dizionario: {eyebrow,title,text,alt}
 export function Hero({h,img:id,pos,big,t,lang,children}){
