@@ -49,10 +49,18 @@ export default function Tech(){
         el.style.setProperty('--gx',`${(x+.5)*100}%`);el.style.setProperty('--gy',`${(y+.5)*100}%`);el.classList.add('tilt')}
       const ml=e=>{const el=e.currentTarget;el.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';el.style.transform='';el.classList.remove('tilt')}
       els.forEach(el=>{el.addEventListener('mousemove',mm);el.addEventListener('mouseleave',ml)});offs.push(()=>els.forEach(el=>{el.removeEventListener('mousemove',mm);el.removeEventListener('mouseleave',ml)}))}
+    const CH0='01<>/#%&=+ABCDEFGHKLMNPRSTVXZ'
+    const scr=el=>{if(!el)return;const nodes=[];const w=n=>n.childNodes.forEach(c=>{if(c.nodeType===3&&c.textContent.trim())nodes.push([c,c.dataset?.t||c.textContent]);else if(c.nodeType===1&&c.tagName!=='svg')w(c)});w(el)
+      nodes.forEach(([n,s])=>{n._t=n._t||s});const t0=performance.now();const st=t=>{const k=Math.min((t-t0)/700,1)
+        nodes.forEach(([n])=>{const s=n._t,keep=Math.floor(s.length*k);n.textContent=s.slice(0,keep)+[...s.slice(keep)].map(ch=>ch===' '?' ':CH0[(Math.random()*CH0.length)|0]).join('')})
+        if(k<1)requestAnimationFrame(st);else nodes.forEach(([n])=>n.textContent=n._t)};requestAnimationFrame(st)}
     // 5. capitoli a tutto schermo: l'immagine attiva dipende da quanto si è scorso nella sezione
-    document.querySelectorAll('section.chap').forEach(sec=>{const it=[...sec.querySelectorAll('.chap-i')];let cur=0
-      const on=()=>{const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-window.innerHeight),0),.9999),i=Math.floor(p*it.length);if(i!==cur){it[cur].classList.remove('on');it[i].classList.add('on');cur=i}}
-      window.addEventListener('scroll',on,{passive:true});on();offs.push(()=>window.removeEventListener('scroll',on))})
+    document.querySelectorAll('section.chap').forEach(sec=>{const it=[...sec.querySelectorAll('.chap-i')],bars=[...sec.querySelectorAll('.chap-bars b')];let cur=0
+      const on=()=>{const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-window.innerHeight),0),.9999),i=Math.floor(p*it.length);if(i!==cur){it.forEach(x=>x.classList.remove('prev'));it[cur].classList.replace('on','prev');it[i].classList.add('on');cur=i}
+        const fr=p*it.length-i;bars.forEach((b,j)=>b.style.setProperty('--f',j<i?1:j===i?fr.toFixed(3):0))}
+      window.addEventListener('scroll',on,{passive:true});on();offs.push(()=>window.removeEventListener('scroll',on))
+      // il nome del luogo si "decodifica" a ogni cambio di capitolo
+      it.forEach(x=>new MutationObserver(()=>{if(x.classList.contains('on'))scr(x.querySelector('.chap-pl'))}).observe(x,{attributes:true,attributeFilter:['class']}))})
     // 4. occhielli che si decodificano
     const CH='01<>/#%&=+ABCDEFGHKLMNPRSTVXZ'
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target)
