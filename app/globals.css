@@ -543,3 +543,34 @@ section.chap{padding:0;height:calc(var(--n) * 100svh);position:relative;backgrou
 .chap-i p a{font:500 16px/1 var(--f);font-style:normal;color:#fff;text-decoration:none;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:6px}
 .chap-i p a:hover{color:var(--leaf);border-color:var(--leaf)}
 .chap-n{font:500 13px var(--f);font-style:normal;margin-bottom:0}
+
+/* ===== Stile editoriale (ispirato ai siti di consulenza "boutique"), con i colori Matrix ===== */
+:root{--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+h1,h2{font-family:var(--serif);font-weight:500;font-stretch:normal;letter-spacing:-.012em;word-spacing:normal;line-height:1.02}
+h2{font-size:clamp(2.6rem,5.4vw,4.8rem)}
+.hero h1{font-weight:500;font-size:clamp(3.2rem,7.6vw,7rem);line-height:.98}
+.hero h1 em{font-family:var(--serif);font-weight:500}
+h3{font-family:var(--serif);font-weight:600;font-stretch:normal;letter-spacing:0;word-spacing:normal;font-size:1.6rem;line-height:1.12}
+/* seconda parte dei titoli in corsivo, nel verde Matrix (verde chiaro sugli sfondi scuri) */
+h2 .wd.it>span{font-style:italic;color:var(--brand)}
+section.band h2 .wd.it>span,section.green.dark h2 .wd.it>span,.cta h2 .wd.it>span,.pin h2 .wd.it>span,.qs h2 .wd.it>span{color:var(--leaf)}
+/* numeri delle fasi in corsivo */
+.steps div::before{content:"0" counter(s);font:italic 500 3.4rem/1 var(--serif);font-stretch:normal;color:var(--brand)}
+/* cartoline nell'apertura della Home */
+.pcs{position:absolute;z-index:2;right:max(30px,calc((100vw - 1240px)/2));bottom:12vh;width:330px;height:420px;pointer-events:none}
+.pc{position:absolute;margin:0;width:260px;padding:12px 12px 44px;background:#FBFAF6;border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform-origin:50% 80%;animation:pcin 1.4s cubic-bezier(.2,.7,.2,1) both,pcfl 7s ease-in-out infinite alternate}
+.pc .img{aspect-ratio:4/5;overflow:hidden;border-radius:1px}.pc .img img{width:100%;height:100%;object-fit:cover}
+.pc figcaption{position:absolute;left:14px;bottom:14px;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.pc b{position:absolute;right:16px;bottom:6px;font:italic 500 2.1rem/1 var(--serif);color:var(--brand)}
+.pc0{left:0;top:30px;--r:-9deg;animation-delay:.5s,0s}.pc1{left:40px;top:10px;--r:5deg;animation-delay:.7s,1s}.pc2{left:60px;top:40px;--r:-2deg;animation-delay:.9s,2s}
+@keyframes pcin{from{opacity:0;transform:translateY(60px) rotate(calc(var(--r) * 2))}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes pcfl{from{translate:0 0}to{translate:0 -10px}}
+@media(max-width:1180px){.pcs{display:none}}
+@media(prefers-reduced-motion:reduce){.pc{animation:none;transform:rotate(var(--r))}}
+/* fondi carta calda (come la referenza) — colori Matrix invariati */
+:root{--bg:#F8F6F0;--surface:#EFECE3;--line:#DCD8CC}
+.pc{background:#FBFAF6}
+.hero h1{font-size:clamp(2.7rem,5.8vw,5.4rem);line-height:1.04;max-width:14ch}
+.steps h3{font-size:1.6rem}
+.pc b{bottom:auto;top:-22px;right:-14px;background:var(--hiviz);color:var(--deep);padding:8px 14px 10px;border-radius:2px;transform:rotate(6deg);font-size:1.7rem;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}html{overflow-x:clip}
