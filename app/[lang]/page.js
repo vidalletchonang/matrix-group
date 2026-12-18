@@ -2,14 +2,17 @@ import Link from 'next/link'
 import {Hero,Photo,Cta,Concept,Pin,Fig,Slides,Certs} from '../../components/ui'
 import HeroVideo from '../../components/HeroVideo'
 import Clip3D from '../../components/Clip3D'
-import {HERO,PX,VID,R3D} from '../../lib/site'
+import {HERO,PX,VID,R3D,CARDS3} from '../../lib/site'
 import {dict,href,meta} from '../../lib/i18n'
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang);return meta(lang,'/',{absolute:t.meta.title},t.meta.desc)}
 // foglia: simbolo del nostro impegno Green
 const Leaf=()=><svg className="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 1.6.4 3 1.1 4.2C7.5 14.5 11 11 15.5 9.5 12 11.5 9 15 7.8 20.4 9 21 10.4 21.3 12 21.3 18.5 21.3 20 13 20 4z" fill="currentColor"/></svg>
 export default async function Home({params}){const {lang}=await params;const t=dict(lang);const h=t.home
   return(<>
-<Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} clips={HERO.home.clips.map(c=>c.img?{...c,label:t.prog.real.items[2].t}:c)} t={t.video}/></Hero>
+<Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} clips={HERO.home.clips.map(c=>c.img?{...c,label:t.prog.real.items[2].t}:c)} t={t.video}/>
+{/* cartoline dall'Italia, come appunti di viaggio (solo schermi grandi) */}
+<div className="pcs" aria-hidden="true">{PX.cards3.map((id,i)=><figure key={id} className={'pc pc'+i}><Photo id={id} alt="" sizes="320px"/><figcaption>{CARDS3[i]}</figcaption>{i===2&&<b>Italia.</b>}</figure>)}</div>
+</Hero>
 {/* capitoli a tutto schermo: le immagini si alternano mentre si scorre, una frase per ciascuna */}
 <section className="chap" style={{'--n':h.ch.length}} aria-label={h.green.eyebrow}><div className="chap-st">
 {h.ch.map(([tx,lk,pt],i)=><div key={pt} className={'chap-i'+(i?'':' on')}><Photo id={PX.chap[i]} alt="" big className="chap-img" sizes="100vw"/>
