@@ -575,3 +575,7 @@ section.band h2 .wd.it>span,section.green.dark h2 .wd.it>span,.cta h2 .wd.it>spa
 .pc b{bottom:auto;top:-22px;right:-14px;background:var(--hiviz);color:var(--deep);padding:8px 14px 10px;border-radius:2px;transform:rotate(6deg);font-size:1.7rem;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
 footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}html{overflow-x:clip}
 .pc0{left:-110px;top:70px;--r:-11deg}.pc1{left:-15px;top:0;--r:4deg}.pc2{left:85px;top:55px;--r:-3deg}
+/* velocità: poster come immagine responsive; un solo file Archivo (solo peso) */
+.hv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mq{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
+.pno{font-family:var(--serif);font-style:italic;font-weight:500}
