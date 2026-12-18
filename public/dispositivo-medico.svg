@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Dispositivo medico Classe 1 CE">
+  <defs><path id="arc" d="M59.1 256.9 A152 152 0 1 1 340.9 256.9"/></defs>
+  <circle cx="200" cy="200" r="196" fill="#fff"/>
+  <circle cx="200" cy="200" r="192" fill="none" stroke="#E3262B" stroke-width="3.5"/>
+  <circle cx="200" cy="200" r="132" fill="none" stroke="#E3262B" stroke-width="3.5"/>
+  <text font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="28" fill="#1d1d1b"><textPath href="#arc" startOffset="50%" text-anchor="middle" textLength="576" lengthAdjust="spacingAndGlyphs">DISPOSITIVO MEDICO CLASSE 1</textPath></text>
+  <g fill="#E3262B">
+    <rect x="190" y="85" width="20" height="230"/><rect x="85" y="190" width="230" height="20"/>
+    <path d="M142 85h20v77H85v-20h57z"/><path d="M258 85h-20v77h77v-20h-57z"/>
+    <path d="M142 315h20v-77H85v20h57z"/><path d="M258 315h-20v-77h77v20h-57z"/>
+  </g>
+  <g fill="none" stroke="#1d1d1b" stroke-width="5"><path d="M193.3 345.7 A16 16 0 1 0 193.3 370.3"/><path d="M229.3 345.7 A16 16 0 1 0 229.3 370.3"/><path d="M207 358h13"/></g>
+</svg>
