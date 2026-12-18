@@ -2,7 +2,7 @@ import Link from 'next/link'
 import {Hero,Photo,Cta,Concept,Pin,Fig,Slides,Certs} from '../../components/ui'
 import HeroVideo from '../../components/HeroVideo'
 import Clip3D from '../../components/Clip3D'
-import {HERO,PX,VID,R3D} from '../../lib/site'
+import {HERO,PX,VID,R3D,CHAP_PL} from '../../lib/site'
 import {dict,href,meta} from '../../lib/i18n'
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang);return meta(lang,'/',{absolute:t.meta.title},t.meta.desc)}
 // foglia: simbolo del nostro impegno Green
@@ -13,7 +13,9 @@ export default async function Home({params}){const {lang}=await params;const t=d
 {/* capitoli a tutto schermo: le immagini si alternano mentre si scorre, una frase per ciascuna */}
 <section className="chap" style={{'--n':h.ch.length}} aria-label={h.green.eyebrow}><div className="chap-st">
 {h.ch.map(([tx,lk,pt],i)=><div key={pt} className={'chap-i'+(i?'':' on')}><Photo id={PX.chap[i]} alt="" big className="chap-img" sizes="100vw"/>
+<span className="chap-pl" aria-hidden="true"><i/>{CHAP_PL[i][0]}<small>{CHAP_PL[i][1]}</small></span>
 <p><span className="chap-n">{String(i+1).padStart(2,'0')} / {String(h.ch.length).padStart(2,'0')}</span>{tx} <Link href={href(lang,pt)}>{lk}</Link></p></div>)}
+<div className="chap-bars" aria-hidden="true">{h.ch.map((_,i)=><b key={i}/>)}</div>
 </div></section>
 <section className="green"><div className="w"><div className="g3d"><div><span className="eyebrow"><Leaf/>{h.green.eyebrow}</span><h2>{h.green.h}</h2><p className="lead">{h.green.lead}</p></div><Clip3D {...R3D.cubo} label={t.r3d.cubo}/></div>
 <div className="gpil">{h.green.items.map(([a,b],i)=><Fig key={a} id={PX.green[i]}><h3><Leaf/>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
