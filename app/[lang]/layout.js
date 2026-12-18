@@ -7,6 +7,7 @@ import {WaFloat,Social} from '../../components/ui'
 import Motion from '../../components/Motion'
 import Premium from '../../components/Premium'
 import Tech from '../../components/Tech'
+import Extra from '../../components/Extra'
 import '@fontsource-variable/archivo/wght.css'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
@@ -44,5 +45,5 @@ export default async function Root({children,params}){const {lang}=await params;
 <div><h4>{f.contatti}</h4><Link href={href(lang,'/contatti')}>{f.scrivi}</Link><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={`tel:${tel}`}>{t.ct.call}: {SITE.tel}</a><a href={`https://wa.me/${tel.replace('+','')}`} target="_blank" rel="noopener">WhatsApp</a><a href={`sms:${tel}`}>{t.ct.sms}</a></div>
 </div><div className="cp"><span>© 2026 {SITE.name} · {f.piva} {SITE.piva} · {f.sede}: {SITE.addr}</span><span><Link href={href(lang,'/privacy')}>{f.privacy}</Link> · <Link href={href(lang,'/cookie-policy')}>{f.cookie}</Link></span></div></div></footer>
 <WaFloat c={t.ct}/>
-<div id="sprog" aria-hidden="true"/><Premium/><Tech/><Motion/>
+<div id="sprog" aria-hidden="true"/><Premium/><Tech/><Extra/><Motion/>
 </body></html>)}
