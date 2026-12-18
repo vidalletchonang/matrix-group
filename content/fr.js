@@ -8,7 +8,7 @@ const fr={
   video:{play:'Vidéo',pause:'Pause',playL:'Lire la vidéo',pauseL:'Mettre la vidéo en pause'},
   r3d:{cubo:"Ciment green : des matériaux qui respectent l’environnement",casa:"Photovoltaïque résidentiel conçu sur mesure",cant:"Le chantier monte étage après étage, en sécurité"},
   ct:{"follow": "Suivez-nous", "call": "Appeler", "sms": "SMS", "wa": "WhatsApp", "waL": "Écrivez-nous sur WhatsApp", "msg": "Bonjour, je souhaiterais avoir des informations sur vos services."},
-  certs:{"eyebrow": "Certifications", "h": "Des compétences certifiées.", "p": "Des habilitations spécifiques pour les installations de climatisation et les systèmes de stockage photovoltaïque.", "items": [{"t": "Certification F-GAS", "alt": "Logo de la certification F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}]},
+  certs:{"eyebrow": "Certifications", "h": "Des compétences certifiées.", "p": "Habilitations spécifiques pour la climatisation et le stockage photovoltaïque, et dispositif médical de classe I marqué CE.", "items": [{"t": "Certification F-GAS", "alt": "Logo de la certification F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}, {"t": "Dispositif médical de classe I (CE)", "alt": "Marque Dispositif médical classe 1 avec marquage CE"}]},
   cta:{eyebrow:"Le premier pas",title:['Mettons de ','l’ordre',' dans votre projet.'],text:"Parlez-nous de vos besoins : ensemble, nous trouverons le parcours le plus adapté.",btn:'Demander un contact'},
   sl:{prev:'Précédent',next:'Suivant'},
   more:'En savoir plus →',

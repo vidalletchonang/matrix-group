@@ -8,7 +8,7 @@ const de={
   video:{play:'Video',pause:'Pause',playL:'Video abspielen',pauseL:'Video anhalten'},
   r3d:{cubo:"Grüner Zement: umweltschonende Materialien",casa:"Photovoltaik fürs Eigenheim, maßgeschneidert geplant",cant:"Die Baustelle wächst Stockwerk für Stockwerk – sicher"},
   ct:{"follow": "Folgen Sie uns", "call": "Anrufen", "sms": "SMS", "wa": "WhatsApp", "waL": "Schreiben Sie uns auf WhatsApp", "msg": "Guten Tag, ich hätte gerne Informationen zu Ihren Leistungen."},
-  certs:{"eyebrow": "Zertifizierungen", "h": "Zertifizierte Kompetenz.", "p": "Spezifische Qualifikationen für Klimaanlagen und Photovoltaik-Speichersysteme.", "items": [{"t": "F-GAS-Zertifizierung", "alt": "Logo der F-GAS-Zertifizierung"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}]},
+  certs:{"eyebrow": "Zertifizierungen", "h": "Zertifizierte Kompetenz.", "p": "Spezifische Befähigungen für Klimaanlagen und Photovoltaik-Speicher sowie ein CE-gekennzeichnetes Medizinprodukt der Klasse I.", "items": [{"t": "F-GAS-Zertifizierung", "alt": "Logo der F-GAS-Zertifizierung"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}, {"t": "Medizinprodukt Klasse I (CE)", "alt": "Zeichen Medizinprodukt Klasse 1 mit CE-Kennzeichnung"}]},
   cta:{eyebrow:"Der erste Schritt",title:['Wir bringen ','Ordnung',' in Ihr Projekt.'],text:"Erzählen Sie uns von Ihren Anforderungen – gemeinsam finden wir den passenden Weg.",btn:'Rückruf anfordern'},
   sl:{prev:'Zurück',next:'Weiter'},
   more:'Mehr erfahren →',

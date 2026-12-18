@@ -7,7 +7,7 @@ const it={
   video:{play:'Video',pause:'Pausa',playL:'Riproduci il video',pauseL:'Metti in pausa il video'},
   r3d:{cubo:"Cemento green: materiali che rispettano l’ambiente",casa:"Fotovoltaico domestico progettato su misura",cant:"Il cantiere cresce piano dopo piano, in sicurezza"},
   ct:{"follow": "Seguici", "call": "Chiama", "sms": "SMS", "wa": "WhatsApp", "waL": "Scrivici su WhatsApp", "msg": "Buongiorno, vorrei avere informazioni sui vostri servizi."},
-  certs:{"eyebrow": "Certificazioni", "h": "Competenze certificate.", "p": "Abilitazioni specifiche per impianti di climatizzazione e sistemi di accumulo fotovoltaico.", "items": [{"t": "Certificazione F-GAS", "alt": "Logo della certificazione F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}]},
+  certs:{"eyebrow": "Certificazioni", "h": "Competenze certificate.", "p": "Abilitazioni specifiche per impianti di climatizzazione e sistemi di accumulo fotovoltaico, e dispositivo medico di Classe I con marcatura CE.", "items": [{"t": "Certificazione F-GAS", "alt": "Logo della certificazione F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logo Tesla Powerwall Certified Installer"}, {"t": "Dispositivo medico Classe I (CE)", "alt": "Marchio Dispositivo medico Classe 1 con marcatura CE"}]},
   cta:{eyebrow:"Il primo passo",title:['Mettiamo ','ordine',' nel tuo progetto.'],text:"Raccontaci le tue esigenze, individueremo insieme il percorso più adatto.",btn:'Richiedi un contatto'},
   sl:{prev:'Precedente',next:'Successivo'},
   more:'Scopri di più →',

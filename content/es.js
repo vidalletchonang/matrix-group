@@ -8,7 +8,7 @@ const es={
   video:{play:'Vídeo',pause:'Pausa',playL:'Reproducir el vídeo',pauseL:'Pausar el vídeo'},
   r3d:{cubo:"Cemento green: materiales que respetan el medio ambiente",casa:"Fotovoltaica doméstica diseñada a medida",cant:"La obra crece planta a planta, con seguridad"},
   ct:{"follow": "Síguenos", "call": "Llamar", "sms": "SMS", "wa": "WhatsApp", "waL": "Escríbenos por WhatsApp", "msg": "Buenos días, me gustaría recibir información sobre sus servicios."},
-  certs:{"eyebrow": "Certificaciones", "h": "Competencias certificadas.", "p": "Habilitaciones específicas para instalaciones de climatización y sistemas de almacenamiento fotovoltaico.", "items": [{"t": "Certificación F-GAS", "alt": "Logotipo de la certificación F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logotipo Tesla Powerwall Certified Installer"}]},
+  certs:{"eyebrow": "Certificaciones", "h": "Competencias certificadas.", "p": "Habilitaciones específicas para climatización y almacenamiento fotovoltaico, y producto sanitario de clase I con marcado CE.", "items": [{"t": "Certificación F-GAS", "alt": "Logotipo de la certificación F-GAS"}, {"t": "Tesla Powerwall Certified Installer", "alt": "Logotipo Tesla Powerwall Certified Installer"}, {"t": "Producto sanitario de clase I (CE)", "alt": "Marca Producto sanitario clase 1 con marcado CE"}]},
   cta:{eyebrow:"El primer paso",title:['Pongamos ','orden',' en tu proyecto.'],text:"Cuéntanos qué necesitas y juntos encontraremos el camino más adecuado.",btn:'Solicitar contacto'},
   sl:{prev:'Anterior',next:'Siguiente'},
   more:'Más información →',
