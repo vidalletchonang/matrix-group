@@ -10,6 +10,11 @@ const Leaf=()=><svg className="leaf" viewBox="0 0 24 24" aria-hidden="true"><pat
 export default async function Home({params}){const {lang}=await params;const t=dict(lang);const h=t.home
   return(<>
 <Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} clips={HERO.home.clips.map(c=>c.img?{...c,label:t.prog.real.items[2].t}:c)} t={t.video}/></Hero>
+{/* capitoli a tutto schermo: le immagini si alternano mentre si scorre, una frase per ciascuna */}
+<section className="chap" style={{'--n':h.ch.length}} aria-label={h.green.eyebrow}><div className="chap-st">
+{h.ch.map(([tx,lk,pt],i)=><div key={pt} className={'chap-i'+(i?'':' on')}><Photo id={PX.chap[i]} alt="" big className="chap-img" sizes="100vw"/>
+<p><span className="chap-n">{String(i+1).padStart(2,'0')} / {String(h.ch.length).padStart(2,'0')}</span>{tx} <Link href={href(lang,pt)}>{lk}</Link></p></div>)}
+</div></section>
 <section className="green"><div className="w"><div className="g3d"><div><span className="eyebrow"><Leaf/>{h.green.eyebrow}</span><h2>{h.green.h}</h2><p className="lead">{h.green.lead}</p></div><Clip3D {...R3D.cubo} label={t.r3d.cubo}/></div>
 <div className="gpil">{h.green.items.map(([a,b],i)=><Fig key={a} id={PX.green[i]}><h3><Leaf/>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
 <section><div className="w"><span className="eyebrow">{h.s1.eyebrow}</span><h2>{h.s1.h}</h2><p className="lead">{h.s1.lead}</p></div></section>
