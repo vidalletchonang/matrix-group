@@ -54,7 +54,9 @@ export default function Motion(){
       const walk=node=>[...node.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const fr=document.createDocumentFragment()
         parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t));return}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.textContent=t;i.style.setProperty('--i',n++);o.appendChild(i);fr.appendChild(o)})
         c.replaceWith(fr)}else if(c.nodeType===1&&!c.classList.contains('wd'))walk(c)})
-      walk(h);h.dataset.split='1';h.classList.add('split')})
+      walk(h);h.dataset.split='1';h.classList.add('split')
+      // come nei titoli editoriali: l'ultima parte del titolo in corsivo colorato
+      if(!h.querySelector('em')){const ws=[...h.querySelectorAll('.wd')];const k=Math.max(1,Math.floor(ws.length*.5));ws.slice(k).forEach(w=>w.classList.add('it'))}})
     // parallasse leggera sulle foto (solo quelle visibili, un calcolo per fotogramma)
     const par=[...document.querySelectorAll('.fig .img img,.grid2 .img img,.feat figure img,.band>.img img,.band>img,.c3d video')].filter(i=>!i.closest('.hero,.pin,.qs'))
     let praf=0;const pdraw=()=>{praf=0;const h=window.innerHeight;par.forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)return;const k=((r.top+r.height/2)-h/2)/h;i.style.translate=`0 ${(k*-26).toFixed(1)}px`})}
