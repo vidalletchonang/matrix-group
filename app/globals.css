@@ -573,9 +573,46 @@ section.band h2 .wd.it>span,section.green.dark h2 .wd.it>span,.cta h2 .wd.it>spa
 .hero h1{font-size:clamp(2.7rem,5.8vw,5.4rem);line-height:1.04;max-width:14ch}
 .steps h3{font-size:1.6rem}
 .pc b{bottom:auto;top:-22px;right:-14px;background:var(--hiviz);color:var(--deep);padding:8px 14px 10px;border-radius:2px;transform:rotate(6deg);font-size:1.7rem;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
-footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}html{overflow-x:clip}
+footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}body{overflow-x:clip}
 .pc0{left:-110px;top:70px;--r:-11deg}.pc1{left:-15px;top:0;--r:4deg}.pc2{left:85px;top:55px;--r:-3deg}
 /* velocità: poster come immagine responsive; un solo file Archivo (solo peso) */
 .hv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mq{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
 .pno{font-family:var(--serif);font-style:italic;font-weight:500}
+
+/* ===== Dettagli ispirati a Bright Biotech, Peptone, Pixl, Integrated Bio ===== */
+/* header: scorrendo diventa una capsula sospesa (computer) */
+@media(min-width:1181px){
+  header{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+  header.scrolled{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;pointer-events:none}
+  header .w{transition:padding .3s ease,margin .3s ease,background .3s ease,box-shadow .3s ease,border-radius .3s ease,max-width .3s ease}
+  header.scrolled .w{pointer-events:auto;margin-top:10px;max-width:1240px;background:rgba(251,250,246,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(2,67,69,.1);border-radius:999px;box-shadow:0 18px 40px -22px rgba(6,52,58,.45);padding:7px 10px 7px 24px}
+}
+/* testo-manifesto che si accende mentre si scorre */
+.lead.lit{font:500 clamp(1.7rem,3vw,2.7rem)/1.22 var(--serif);max-width:30ch;letter-spacing:-.005em;margin-top:26px}
+.lit-on span{color:rgba(15,36,39,.2);transition:color .35s ease}
+.lit-on span.on{color:var(--ink)}
+/* puntini di avanzamento (Home) */
+.sdots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px}
+.sdots button{width:9px;height:9px;padding:0;border-radius:50%;border:1.5px solid var(--brand);background:transparent;cursor:pointer;transition:height .35s ease,background .3s ease,border-color .3s ease;border-radius:9px}
+.sdots button.on{height:28px;background:var(--brand)}
+.sdots.dark button{border-color:rgba(255,255,255,.8)}.sdots.dark button.on{background:var(--hiviz);border-color:var(--hiviz)}
+/* il metodo è un cerchio */
+.sloop{position:relative;margin-top:22px;height:86px}
+.sloop svg{position:absolute;inset:0 0 auto;width:100%;height:70px;overflow:visible}
+.sloop path{fill:none;stroke:var(--brand);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,.1,.2,1)}
+.sloop path.ah{transition-delay:1.7s;transition-duration:.4s}
+.sloop.go path{stroke-dashoffset:0}
+.sloop span{position:absolute;left:50%;top:44px;transform:translate(-50%,8px);background:var(--bg);padding:0 18px;font:italic 500 1.35rem/1.2 var(--serif);color:var(--brand);white-space:nowrap;opacity:0;transition:opacity .8s ease 1s,transform .8s ease 1s}
+.sloop.go span{opacity:1;transform:translate(-50%,0)}
+@media(max-width:980px){.sloop{display:none}}
+/* sigillo rotante nell'invito finale */
+.cta{position:relative;overflow:hidden}
+.rbadge{position:absolute;right:max(40px,calc((100vw - 1180px)/2 - 20px));top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;background:var(--hiviz);color:var(--deep);display:grid;place-items:center;text-decoration:none;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rbadge svg{position:absolute;inset:0;width:100%;height:100%;animation:rspin 16s linear infinite}
+.rbadge text{font:700 13px/1 var(--f);letter-spacing:.08em;fill:var(--deep)}
+.rbadge b{font:500 2.6rem/1 var(--serif);transition:transform .4s ease}
+.rbadge:hover{transform:scale(1.07)}.rbadge:hover b{transform:rotate(-45deg)}.rbadge:hover svg{animation-duration:6s}
+@keyframes rspin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){.rbadge{display:none}}
+@media(prefers-reduced-motion:reduce){.rbadge svg{animation:none}}
