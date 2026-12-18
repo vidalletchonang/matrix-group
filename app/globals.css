@@ -574,3 +574,4 @@ section.band h2 .wd.it>span,section.green.dark h2 .wd.it>span,.cta h2 .wd.it>spa
 .steps h3{font-size:1.6rem}
 .pc b{bottom:auto;top:-22px;right:-14px;background:var(--hiviz);color:var(--deep);padding:8px 14px 10px;border-radius:2px;transform:rotate(6deg);font-size:1.7rem;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
 footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}html{overflow-x:clip}
+.pc0{left:-110px;top:70px;--r:-11deg}.pc1{left:-15px;top:0;--r:4deg}.pc2{left:85px;top:55px;--r:-3deg}
