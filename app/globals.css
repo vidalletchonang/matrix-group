@@ -616,3 +616,34 @@ footer{overflow:hidden}@media(max-width:700px){.tsph{display:none}}body{overflow
 @keyframes rspin{to{transform:rotate(360deg)}}
 @media(max-width:1100px){.rbadge{display:none}}
 @media(prefers-reduced-motion:reduce){.rbadge svg{animation:none}}
+
+/* ===== Menu Servizi: pannello elegante (computer) ===== */
+@media(min-width:1181px){
+  nav .ddm{left:50%;top:calc(100% + 14px);min-width:0;width:min(820px,calc(100vw - 60px));display:grid;grid-template-columns:1fr 250px;gap:8px;padding:10px;border-radius:22px;border:1px solid rgba(2,67,69,.1);background:rgba(251,250,246,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 40px 80px -30px rgba(6,52,58,.45),0 2px 6px rgba(6,52,58,.06);transform:translate(-50%,10px) scale(.985);transform-origin:50% 0;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility .28s}
+  nav .ddm::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  nav .dd:hover .ddm,nav .dd:focus-within .ddm,nav .dd.show .ddm{transform:translate(-50%,0) scale(1)}
+  nav .ddl{display:flex;flex-direction:column;padding:4px}
+  nav .links .ddm a.ddi{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:6px;padding:12px 14px;border-radius:14px;color:var(--ink);opacity:0;transform:translateY(6px);transition:background .25s,opacity .35s ease calc(var(--i)*45ms + 60ms),transform .45s cubic-bezier(.2,.7,.2,1) calc(var(--i)*45ms + 60ms)}
+  nav .links .dd:hover .ddm a.ddi,nav .links .dd:focus-within .ddm a.ddi,nav .links .dd.show .ddm a.ddi{opacity:1;transform:none}
+  nav .ddn{font:italic 500 1.3rem/1 var(--serif);color:var(--brand);opacity:.75}
+  nav .ddt b{display:block;font:600 1.22rem/1.15 var(--serif);letter-spacing:0;color:var(--ink)}
+  nav .ddt small{display:block;font:450 13.5px/1.35 var(--f);color:var(--mute);margin-top:3px}
+  nav .ddi i{font-style:normal;color:var(--brand);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .3s ease}
+  nav .links .ddm a.ddi:hover,nav .links .ddm a.ddi.on{background:#fff;box-shadow:0 10px 24px -16px rgba(6,52,58,.5)}
+  nav .ddi:hover i,nav .ddi.on i{opacity:1;transform:none}
+  nav .ddi:hover .ddn{opacity:1}
+  nav .ddc{position:relative;overflow:hidden;border-radius:16px;background:var(--deep);color:#fff;padding:24px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:100%}
+  nav .ddc::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at 80% 10%,rgba(191,232,201,.28),transparent 70%),radial-gradient(200px 160px at 0% 100%,rgba(255,199,44,.16),transparent 70%)}
+  nav .ddc::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(191,232,201,.35);box-shadow:0 0 0 22px rgba(191,232,201,.06),0 0 0 44px rgba(191,232,201,.04)}
+  nav .ddc>*{position:relative;z-index:1}
+  nav .ddk{font:600 11px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--leaf)}
+  nav .ddc p{margin:0;font:italic 500 1.7rem/1.1 var(--serif);color:#fff}
+  nav .links .ddm .ddc a.all{border:0;margin:6px 0 0;padding:10px 16px;align-self:flex-start;border-radius:999px;background:var(--hiviz);color:var(--deep);font:650 14.5px var(--f)}
+  nav .links .ddm .ddc a.all:hover{background:#fff;color:var(--deep)}
+}
+@media(max-width:1180px){
+  nav .ddn,nav .ddi i,nav .ddt small,nav .ddc{display:none}
+  nav .ddt b{font:inherit}
+  nav .ddl{display:flex;flex-direction:column;width:100%}
+  nav .links .ddm a.ddi{display:block}
+}
