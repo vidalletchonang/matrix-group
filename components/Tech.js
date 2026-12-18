@@ -57,10 +57,8 @@ export default function Tech(){
     // 5. capitoli a tutto schermo: l'immagine attiva dipende da quanto si è scorso nella sezione
     document.querySelectorAll('section.chap').forEach(sec=>{const it=[...sec.querySelectorAll('.chap-i')],bars=[...sec.querySelectorAll('.chap-bars b')];let cur=0
       const on=()=>{const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-window.innerHeight),0),.9999),i=Math.floor(p*it.length);if(i!==cur){it.forEach(x=>x.classList.remove('prev'));it[cur].classList.replace('on','prev');it[i].classList.add('on');cur=i}
-        const fr=p*it.length-i;bars.forEach((b,j)=>b.style.setProperty('--f',j<i?1:j===i?fr.toFixed(3):0))}
-      window.addEventListener('scroll',on,{passive:true});on();offs.push(()=>window.removeEventListener('scroll',on))
-      // il nome del luogo si "decodifica" a ogni cambio di capitolo
-      it.forEach(x=>new MutationObserver(()=>{if(x.classList.contains('on'))scr(x.querySelector('.chap-pl'))}).observe(x,{attributes:true,attributeFilter:['class']}))})
+        const fr=p*it.length-i}
+      window.addEventListener('scroll',on,{passive:true});on();offs.push(()=>window.removeEventListener('scroll',on))})
     // 4. occhielli che si decodificano
     const CH='01<>/#%&=+ABCDEFGHKLMNPRSTVXZ'
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target)
