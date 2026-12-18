@@ -10,7 +10,8 @@ export default async function Page({params}){const {lang}=await params;const t=d
 <section className="soft"><div className="w"><span className="eyebrow">{s.geo.eyebrow}</span><h2>{s.geo.h}</h2><p className="lead">{s.geo.lead}</p><div className="grid2">{s.geo.items.map(([a,b,alt],i)=><Fig key={a} id={PX.geo[i]}><h3>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
 <section><div className="w grid2 top"><div><span className="eyebrow">{s.s1.eyebrow}</span><h2>{s.s1.h}</h2><p className="lead">{s.s1.lead}</p>
 <div className="tech">{s.s1.items.map(([a,b])=><div className="card" key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></div>
-<div><Photo id="/uvcat-ufficio.avif" alt={s.s1.alt} ratio="7/5"/><div className="box" style={{marginTop:24}}><p>{s.s1.note}</p></div></div></div></section>
+<div><Photo id="/uvcat-ufficio.avif" alt={s.s1.alt} ratio="7/5"/>
+{/* certificazione del sanificatore */}<div className="certline"><img src="/dispositivo-medico.svg" width="64" height="64" alt={s.s1.cert.alt} loading="lazy"/><p>{s.s1.cert.t}</p></div><div className="box" style={{marginTop:24}}><p>{s.s1.note}</p></div></div></div></section>
 <section className="soft"><div className="w grid2 top"><div><span className="eyebrow">{s.vant.eyebrow}</span><h2>{s.vant.h}</h2></div><List items={s.vant.items}/></div></section>
 <section><div className="w"><span className="eyebrow">{s.dove.eyebrow}</span><h2>{s.dove.h}</h2><div className="places">{s.dove.items.map((x,i)=><Fig key={x} id={PX.dove[i]} ratio="1/1"><p className="cap">{x}</p></Fig>)}</div></div></section>
 <section><div className="w"><span className="eyebrow">{s.test.eyebrow}</span><h2>{s.test.h}</h2><div className="stats">{s.test.items.map(([n,p,src])=><div key={n}><b>{n}</b><p>{p}</p><small>{src}</small></div>)}</div></div></section>
