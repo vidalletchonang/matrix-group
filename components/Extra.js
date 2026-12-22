@@ -9,6 +9,10 @@ export default function Extra(){
   const path=usePathname()
   useEffect(()=>{
     const offs=[],still=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // 0. le immagini caricate in ritardo compaiono con una dissolvenza (niente "salti")
+    document.documentElement.classList.add('js')
+    const imgs=[...document.querySelectorAll('img[loading="lazy"]:not(.ld)')]
+    imgs.forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ld');else{const f=()=>im.classList.add('ld');im.addEventListener('load',f,{once:true});im.addEventListener('error',f,{once:true})}})
     // 1. testo che si accende
     const lits=[...document.querySelectorAll('.lit:not([data-lit])')]
     lits.forEach(p=>{p.dataset.lit='1';const ws=[];const fr=document.createDocumentFragment()
