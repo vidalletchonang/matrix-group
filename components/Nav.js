@@ -11,6 +11,7 @@ export default function Nav({t,lang,sv=[],tag}){
   const [open,setOpen]=useState(false)
   const [dd,setDd]=useState(false)
   useEffect(()=>{setOpen(false);setDd(false)},[path])
+  useEffect(()=>{document.documentElement.classList.toggle('mopen',open)},[open])
   // percorso senza prefisso di lingua
   const m=path.match(/^\/(it|en|fr|de|es)(?=\/|$)/)
   const base=m?(path.slice(m[0].length)||'/'):path
