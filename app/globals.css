@@ -682,3 +682,11 @@ html.js img[loading=lazy]:not(.ld){opacity:0}
 html.js .img:has(img[loading=lazy]:not(.ld)){background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:220% 100%;animation:shim 1.5s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.img{animation:none!important}html.js img[loading=lazy]{transition:none}}
+/* cadrage tous formats */
+.grid2>*,.grid3>*,.grid4>*,.models>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:640px){.models>.img{min-height:0;aspect-ratio:4/3}}
+.qs-dot{position:relative}.qs-dot::after{content:"";position:absolute;inset:-14px -6px}
+.pc figcaption{font-size:11px}
+@media(max-width:1180px){nav.open{box-shadow:0 0 0 100vmax rgba(4,24,28,.6);clip-path:inset(0 0 -100vmax 0)}.mopen .waf{opacity:0;pointer-events:none}}
+.pc figcaption{background:rgba(251,250,246,.92);padding:3px 6px;border-radius:2px}
