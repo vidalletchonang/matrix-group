@@ -9,7 +9,7 @@ export async function generateMetadata({params}){const {lang}=await params;const
 const Leaf=()=><svg className="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 1.6.4 3 1.1 4.2C7.5 14.5 11 11 15.5 9.5 12 11.5 9 15 7.8 20.4 9 21 10.4 21.3 12 21.3 18.5 21.3 20 13 20 4z" fill="currentColor"/></svg>
 export default async function Home({params}){const {lang}=await params;const t=dict(lang);const h=t.home
   return(<>
-<Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} clips={HERO.home.clips.map(c=>c.img?{...c,label:t.prog.real.items[2].t}:c)} t={t.video}/>
+<Hero big h={{title:h.title,text:h.text}} t={t} lang={lang}><HeroVideo {...HERO.home} t={t.video} chapters={h.vch.map((l,i)=>({label:l,href:href(lang,['/servizi/consulenza-cantiere','/servizi/sicurezza-rspp','/servizi/progettazione-impianti','/servizi/sanificazione-aria','/servizi/materiali-innovativi'][i])}))}/>
 {/* cartoline dall'Italia, come appunti di viaggio (solo schermi grandi) */}
 <div className="pcs" aria-hidden="true">{PX.cards3.map((id,i)=><figure key={id} className={'pc pc'+i}><Photo id={id} alt="" sizes="320px"/><figcaption>{CARDS3[i]}</figcaption>{i===2&&<b>Italia.</b>}</figure>)}</div>
 </Hero>

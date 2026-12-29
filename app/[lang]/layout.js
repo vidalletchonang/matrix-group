@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import Nav from '../../components/Nav'
+import Thread from '../../components/Thread'
 import {SITE,SOCIAL} from '../../lib/site'
 import {LANGS,dict,href,BASE} from '../../lib/i18n'
 import {WaFloat,Social} from '../../components/ui'
@@ -44,6 +45,6 @@ export default async function Root({children,params}){const {lang}=await params;
 <div><h4>{f.azienda}</h4><Link href={href(lang,'/chi-siamo')}>{f.chi}</Link><Link href={href(lang,'/chi-siamo')+'#valori'}>{f.valori}</Link><Link href={href(lang,'/faq')}>{f.faq}</Link></div>
 <div><h4>{f.contatti}</h4><Link href={href(lang,'/contatti')}>{f.scrivi}</Link><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={`tel:${tel}`}>{t.ct.call}: {SITE.tel}</a><a href={`https://wa.me/${tel.replace('+','')}`} target="_blank" rel="noopener">WhatsApp</a><a href={`sms:${tel}`}>{t.ct.sms}</a></div>
 </div><div className="cp"><span>© 2026 {SITE.name} · {f.piva} {SITE.piva} · {f.sede}: {SITE.addr}</span><span><Link href={href(lang,'/privacy')}>{f.privacy}</Link> · <Link href={href(lang,'/cookie-policy')}>{f.cookie}</Link></span></div></div></footer>
-<WaFloat c={t.ct}/>
-<div id="sprog" aria-hidden="true"/><Premium/><Tech/><Extra/><Motion/>
+<WaFloat c={t.ct} lang={lang} cta={t.nav.cta}/>
+<div id="sprog" aria-hidden="true"/><Premium/><Tech/><Thread/><Extra/><Motion/>
 </body></html>)}
