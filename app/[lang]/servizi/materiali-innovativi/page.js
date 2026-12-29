@@ -1,4 +1,4 @@
-import {Hero,Photo,Cta,Fig} from '../../../../components/ui'
+import {Hero,Photo,Cta,Fig,More} from '../../../../components/ui'
 import {PX} from '../../../../lib/site'
 import {dict,meta} from '../../../../lib/i18n'
 // Materiali innovativi: cemento green e soluzioni a basso impatto ambientale
@@ -13,4 +13,5 @@ export default async function Page({params}){const {lang}=await params;const t=d
 <section><div className="w"><span className="eyebrow">{s.fasi.eyebrow}</span><h2>{s.fasi.h}</h2>
 <div className="steps three">{s.fasi.items.map(([a,b])=><div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></div></section>
 <section className="soft"><div className="w"><div className="box"><span className="eyebrow">{s.box.eyebrow}</span><h3>{s.box.h}</h3><p>{s.box.p1}</p><p>{s.box.p2}</p></div></div></section>
+<More t={t} lang={lang} cur="/servizi/materiali-innovativi"/>
 <Cta t={t} lang={lang} c={s.cta}/></>)}
