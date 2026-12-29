@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import {Hero,Photo,Cta,Concept,Pin,Fig,Slides,Certs} from '../../components/ui'
+import {Hero,Photo,Cta,Concept,Pin,Fig,Slides,Certs,Strip} from '../../components/ui'
 import HeroVideo from '../../components/HeroVideo'
 import Clip3D from '../../components/Clip3D'
-import {HERO,PX,VID,R3D,CARDS3} from '../../lib/site'
+import {HERO,PX,VID,R3D,CARDS3,STRIP_SV} from '../../lib/site'
 import {dict,href,meta} from '../../lib/i18n'
 export async function generateMetadata({params}){const {lang}=await params;const t=dict(lang);return meta(lang,'/',{absolute:t.meta.title},t.meta.desc)}
 // foglia: simbolo del nostro impegno Green
@@ -22,6 +22,7 @@ export default async function Home({params}){const {lang}=await params;const t=d
 <div className="gpil">{h.green.items.map(([a,b],i)=><Fig key={a} id={PX.green[i]} to={href(lang,['/servizi/materiali-innovativi','/servizi/progettazione-impianti','/servizi/sanificazione-aria','/servizi/consulenza-cantiere'][i])} label={a}><h3><Leaf/>{a}</h3><p>{b}</p></Fig>)}</div></div></section>
 <section><div className="w"><span className="eyebrow">{h.s1.eyebrow}</span><h2>{h.s1.h}</h2><p className="lead lit">{h.s1.lead}</p></div></section>
 <Pin t={t} lang={lang} imgs={PX.pin}/>
+<Strip t={t} lang={lang} imgs={PX.strip} sv={STRIP_SV} label={h.strip}/>
 <div className="mq" aria-hidden="true"><span>{h.mq.repeat(4)}</span><span>{h.mq.repeat(4)}</span></div>
 <section className="soft"><div className="w grid2"><div><span className="eyebrow">{h.name.eyebrow}</span><h2>{h.name.h}</h2><div className="leads">{h.name.lead.map(x=><p className="lead" key={x}>{x}</p>)}</div><Link className="more" href={href(lang,'/chi-siamo')}>{h.name.link}</Link></div><Concept labels={h.concept} aria={h.conceptAria}/></div></section>
 <section><div className="w"><span className="eyebrow">{h.steps.eyebrow}</span><h2>{h.steps.h}</h2><div className="steps pics">{h.steps.items.map(([a,b],i)=><div key={a}><Fig id={PX.steps[i]} to={href(lang,'/servizi/consulenza-cantiere')} label={a}/><h3>{a}</h3><p>{b}</p></div>)}</div>
