@@ -24,7 +24,8 @@ export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy,chapters}
     // connessione lenta o risparmio dati: resta l'immagine (il video si può sempre avviare col pulsante)
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||cn?.saveData||/(^|-)2g|3g/.test(cn?.effectiveType||''))user.current=true
     // misura del video in base ai pixel reali dello schermo: nitido sugli schermi grandi, leggero sui telefoni
-    const px=()=>window.innerWidth*Math.min(window.devicePixelRatio||1,2),url=c=>c.srcLg&&px()>1500?c.srcLg:c.srcSm&&px()<=1000?c.srcSm:c.src
+    // telefoni: versione leggera; dai portatili in su sempre la Full HD, così il video resta nitido
+    const px=()=>window.innerWidth*Math.min(window.devicePixelRatio||1,2),url=c=>c.srcSm&&window.innerWidth<=700?c.srcSm:c.srcLg&&px()>1000?c.srcLg:c.src
     let visible=true,idx=0,cur=0,tm=null,tm2=null,going=false
     const clear=()=>{clearTimeout(tm);clearTimeout(tm2);tm=tm2=null}
     const load=(el,c)=>{if(!c||c.img||!el)return;if(el.getAttribute('src')!==url(c)){el.src=url(c);el.preload='auto'}
