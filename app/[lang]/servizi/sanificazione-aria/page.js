@@ -1,4 +1,4 @@
-import {Hero,Photo,Cta,List,Fig} from '../../../../components/ui'
+import {Hero,Photo,Cta,List,Fig,More} from '../../../../components/ui'
 import HeroVideo from '../../../../components/HeroVideo'
 import {dict,meta} from '../../../../lib/i18n'
 import {PX,VID,GVID} from '../../../../lib/site'
@@ -19,4 +19,5 @@ export default async function Page({params}){const {lang}=await params;const t=d
 <section><div className="w"><span className="eyebrow">{s.dove.eyebrow}</span><h2>{s.dove.h}</h2><div className="places">{s.dove.items.map((x,i)=><Fig key={x} id={PX.dove[i]} ratio="1/1"><p className="cap">{x}</p></Fig>)}</div></div></section>
 <section><div className="w"><span className="eyebrow">{s.test.eyebrow}</span><h2>{s.test.h}</h2><div className="stats">{s.test.items.map(([n,p,src])=><div key={n}><b>{n}</b><p>{p}</p><small>{src}</small></div>)}</div></div></section>
 <section className="soft"><div className="w"><span className="eyebrow">{s.mod.eyebrow}</span><h2>{s.mod.h}</h2><div className="models"><Photo id="/uvcat-torre.webp" alt={t.home.san.alt} eager/>{s.mod.items.map(m=><div className="card" key={m.t}><h3>{m.t}</h3><p>{m.s}</p><dl>{m.d.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>)}</div><p className="small">{s.mod.col}</p></div></section>
+<More t={t} lang={lang} cur="/servizi/sanificazione-aria"/>
 <Cta t={t} lang={lang} c={s.cta}/></>)}
