@@ -830,3 +830,5 @@ a.img-a{display:block;position:relative;cursor:pointer;color:inherit}
 /* capitoli del video: con 8 ambiti, sotto i 1100 px si legge solo quello in corso */
 @media(max-width:1100px){.hv-ch{gap:6px}.hv-ch span{display:block;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .3s}.hv-ch li.on{flex:3}.hv-ch li.on span{opacity:1}.hv-ch:not(.run) li:first-child{flex:3}.hv-ch:not(.run) li:first-child span{opacity:1}}
 @media(min-width:1101px){.hv-ch{gap:10px}.hv-ch a{font-size:11px;letter-spacing:.08em}}
+/* menu Servizi: chiuso subito dopo la scelta di un servizio (computer) */
+@media(min-width:1181px){nav .dd.shut .ddm{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .25s,visibility 0s linear .25s!important}}
