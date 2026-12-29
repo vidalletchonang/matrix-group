@@ -16,8 +16,11 @@ function img(id,big){
   return big?{src:u(id,1600),srcSet:`${u(id,800)} 800w, ${u(id,1600)} 1600w, ${u(id,2200)} 2200w`}:{src:u(id,1024),srcSet:`${u(id,640)} 640w, ${u(id,1024)} 1024w, ${u(id,1600)} 1600w`}
 }
 
-export function Photo({id,alt,className='img',eager,ratio,big,sizes='(max-width:820px) 100vw, 50vw'}){
-  return(<div className={className} style={ratio?{aspectRatio:ratio}:undefined}><img {...img(id,big)} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/></div>)}
+// to: l'immagine diventa un link alla pagina che la spiega (label = nome del link per i lettori di schermo)
+export function Photo({id,alt,className='img',eager,ratio,big,sizes='(max-width:820px) 100vw, 50vw',to,label}){
+  const im=<img {...img(id,big)} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/>
+  if(to)return(<Link href={to} className={className+' img-a'} style={ratio?{aspectRatio:ratio}:undefined} aria-label={label||undefined}>{im}</Link>)
+  return(<div className={className} style={ratio?{aspectRatio:ratio}:undefined}>{im}</div>)}
 
 // h = sezione hero del dizionario: {eyebrow,title,text,alt}
 export function Hero({h,img:id,pos,big,t,lang,children}){
@@ -50,7 +53,7 @@ export function ServiceCards({t,lang,imgs}){return(<div className="svcs">{t.svc.
 export function Pin({t,lang,imgs}){const n=t.svc.length
   return(<section className="pin" id="pin" style={{'--n':n}}><div className="pin-track"><div className="pin-sticky"><div className="pin-stage">
     {t.svc.map((s,i)=><article className="pcard" key={s.t} style={{zIndex:i+1}}>
-      <img {...img(imgs[i],true)} sizes="100vw" alt="" loading="lazy" decoding="async"/>
+      <Link href={href(lang,SV[i])} className="pimg img-a" aria-label={s.t} tabIndex={-1}><img {...img(imgs[i],true)} sizes="100vw" alt="" loading="lazy" decoding="async"/></Link>
       <div className="pbody"><span className="pno">{String(i+1).padStart(2,'0')}<small>/{String(n).padStart(2,'0')}</small></span>
         <h3>{s.t}</h3><p>{s.p}</p><div className="ptags">{s.c.map(x=><span key={x}>{x}</span>)}</div>
         <Link className="pmore" href={href(lang,SV[i])}>{t.more}</Link></div>
@@ -58,7 +61,8 @@ export function Pin({t,lang,imgs}){const n=t.svc.length
   </div><div className="pin-prog" aria-hidden="true"><i/></div></div></div></section>)}
 
 // Fotografia accanto a un breve testo (passi, ambiti, luoghi…): l'immagine accompagna il titolo che la descrive
-export const Fig=({id,children,ratio='4/3'})=><figure className="fig"><div className="img" style={{aspectRatio:ratio}}><img {...img(id)} sizes="(max-width:820px) 100vw, 33vw" alt="" loading="lazy" decoding="async"/></div>{children}</figure>
+export const Fig=({id,children,ratio='4/3',to,label})=>{const im=<img {...img(id)} sizes="(max-width:820px) 100vw, 33vw" alt="" loading="lazy" decoding="async"/>
+  return(<figure className="fig">{to?<Link href={to} className="img img-a" style={{aspectRatio:ratio}} aria-label={label}>{im}</Link>:<div className="img" style={{aspectRatio:ratio}}>{im}</div>}{children}</figure>)}
 
 // Valori in dissolvenza su foto a tutto schermo, con frecce e pallini (scorre da solo ogni 7 secondi)
 export function Slides({items,imgs,eyebrow,h,sl}){
