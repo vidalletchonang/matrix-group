@@ -108,6 +108,14 @@ export const WaFloat=({c,lang,cta})=><Dock label={c.open} close={c.x} hi={c.hi}>
   <Link className="dk-i q" href={href(lang,'/contatti')+'#modulo'} style={{'--k':0}}><span>{cta||c.q}</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg></b></Link>
 </Dock>
 
+// Striscia di immagini che scorre da sola (due file in direzioni opposte): ogni foto porta al suo servizio.
+// Le copie per il ciclo continuo vengono aggiunte nel browser (Extra.js), così nell'HTML ogni immagine compare una volta.
+export function Strip({t,lang,imgs,sv,label}){
+  const nm=[t.footer.cons,t.footer.sic,t.footer.prog,t.footer.san,t.footer.mat],half=Math.ceil(imgs.length/2)
+  const row=(a,rev)=><div className={'strip-row'+(rev?' rev':'')}><div className="strip-track">{a.map(([id,k])=><Link key={id} className="strip-i" href={href(lang,SV[k])}><img {...img(id)} sizes="(max-width:820px) 60vw, 26vw" alt="" loading="lazy" decoding="async"/><span>{nm[k]}<i aria-hidden="true">→</i></span></Link>)}</div></div>
+  const all=imgs.map((id,i)=>[id,sv[i]])
+  return(<section className="strip" aria-label={label[0]}><div className="w"><span className="eyebrow">{label[0]}</span><h2>{label[1]}</h2></div>{row(all.slice(0,half))}{row(all.slice(half),true)}</section>)}
+
 // Servizi collegati: in fondo a ogni pagina, gli altri servizi e il "prossimo passo"
 export function More({t,lang,cur}){
   const nm=[t.footer.cons,t.footer.sic,t.footer.prog,t.footer.san,t.footer.mat],ci=SV.indexOf(cur),nx=ci<0?-1:(ci+1)%SV.length

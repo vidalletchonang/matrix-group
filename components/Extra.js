@@ -9,6 +9,8 @@ export default function Extra(){
   const path=usePathname()
   useEffect(()=>{
     const offs=[],still=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // striscia di immagini: copia degli elementi per un ciclo continuo (le copie sono nascoste ai lettori di schermo)
+    document.querySelectorAll('.strip-track:not([data-cl])').forEach(tr=>{tr.dataset.cl='1';[...tr.children].forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;tr.appendChild(k)})})
     // 0. le immagini caricate in ritardo compaiono con una dissolvenza (niente "salti")
     document.documentElement.classList.add('js')
     const imgs=[...document.querySelectorAll('img[loading="lazy"]:not(.ld)')]
