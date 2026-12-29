@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Dock from './Dock'
 import {REAL,CERTS,PHONE,SITE,SOCIAL} from '../lib/site'
 import {E,href} from '../lib/i18n'
 
@@ -97,4 +98,17 @@ export function ContactButtons({c}){
 export const Social=({label,className='social'})=><div className={className}>{label&&<span>{label}</span>}<a href={SOCIAL.fb} target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><Icon n="fb"/></a><a href={SOCIAL.ig} target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><Icon n="ig"/></a></div>
 
 // Pulsante WhatsApp fisso in basso a destra, su tutte le pagine
-export const WaFloat=({c})=><a className="waf" href={waUrl(c.msg)} target="_blank" rel="noopener" aria-label={c.waL} title={c.waL}><Icon n="wa"/></a>
+export const WaFloat=({c,lang,cta})=><Dock label={c.open} close={c.x} hi={c.hi}>
+  <a className="dk-i" href={PHONE.tel} style={{'--k':2}}><span>{c.call}</span><b><Icon n="tel"/></b></a>
+  <a className="dk-i wa" href={waUrl(c.msg)} target="_blank" rel="noopener" style={{'--k':1}}><span>WhatsApp</span><b><Icon n="wa"/></b></a>
+  <Link className="dk-i q" href={href(lang,'/contatti')+'#modulo'} style={{'--k':0}}><span>{cta||c.q}</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg></b></Link>
+</Dock>
+
+// Servizi collegati: in fondo a ogni pagina, gli altri servizi e il "prossimo passo"
+export function More({t,lang,cur}){
+  const nm=[t.footer.cons,t.footer.sic,t.footer.prog,t.footer.san,t.footer.mat],ci=SV.indexOf(cur),nx=ci<0?-1:(ci+1)%SV.length
+  return(<section className="msv-s"><div className="w">
+    <span className="eyebrow">{t.nav.moreE}</span><h2>{t.nav.moreH}</h2>
+    {nx>=0&&<Link className="nxt" href={href(lang,SV[nx])}><small>{t.nav.next}</small><b>{nm[nx]}</b><i aria-hidden="true">→</i></Link>}
+    <div className="msv">{SV.map((p,i)=>i===ci||i===nx?null:<Link key={p} className="msc" href={href(lang,p)}><span className="msn">{String(i+1).padStart(2,'0')}</span><b>{nm[i]}</b><small>{t.nav.dd[i]}</small><i aria-hidden="true">→</i></Link>)}</div>
+  </div></section>)}

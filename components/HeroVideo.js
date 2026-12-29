@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import Link from 'next/link'
 // Video di sfondo leggero: prima si vede il poster, il video parte solo a pagina caricata.
 // Accetta un solo video (src) oppure una sequenza (clips) in ciclo, montata come un breve film:
 //  - clip video {src, srcSm (versione leggera per schermi piccoli), start (secondo di partenza), dur (secondi mostrati)}
@@ -8,14 +9,15 @@ import {useEffect,useRef,useState} from 'react'
 // spezzone viene caricato in anticipo, così non si vedono mai schermi neri.
 // Non si carica con "riduci movimento" o "risparmio dati"; si ferma fuori schermo e a scheda nascosta.
 // Il poster è una vera immagine con più misure (WebP): il telefono scarica la versione piccola, il computer quella nitida.
+// chapters: [{label, href}] uno per spezzone: sotto il video compaiono i capitoli (il servizio mostrato si illumina, con barra di avanzamento)
 // lazy: per i video più in basso nella pagina (il poster si carica solo quando ci si avvicina)
 const pexW=(u,w)=>u.replace(/([?&])w=\d+/,'$1w='+w)+(u.includes('fm=')?'':'&fm=webp')
 const posterSet=u=>u&&u.includes('images.pexels.com')?{src:pexW(u,1280),srcSet:[640,960,1280,1920].map(w=>pexW(u,w)+' '+w+'w').join(', ')}:{src:u}
-export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy}){
+export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy,chapters}){
   const list=clips||[{src,srcSm,srcLg}]
   const seq=list.length>1
   const a=useRef(null),b=useRef(null),user=useRef(false),run=useRef({})
-  const [on,setOn]=useState(false),[shot,setShot]=useState(-1),[front,setFront]=useState(0)
+  const [on,setOn]=useState(false),[shot,setShot]=useState(-1),[front,setFront]=useState(0),[ci,setCi]=useState(-1)
   const key=list.map(c=>c.src||c.img).join('|')
   useEffect(()=>{const E=[a.current,b.current].filter(Boolean);if(!E.length)return
     const cn=navigator.connection
@@ -30,7 +32,7 @@ export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy}){
     const nextOf=i=>(i+1)%list.length
     // prepara nel lettore nascosto il prossimo spezzone video
     const prep=i=>{let j=nextOf(i);while(list[j].img&&j!==i)j=nextOf(j);if(!list[j].img&&E[1])load(E[1-cur],list[j])}
-    const show=i=>{idx=i;clear();const c=list[i]
+    const show=i=>{idx=i;clear();const c=list[i];setCi(i)
       if(c.img){setShot(i);setOn(true);tm=setTimeout(()=>{E.forEach(e=>e.pause())},1000);prep(i);tm2=setTimeout(()=>show(nextOf(i)),(c.dur||3)*1000);return}
       const el=seq&&E[1]?E[1-cur]:E[0]
       load(el,c)
@@ -40,7 +42,7 @@ export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy}){
         if(seq)tm2=setTimeout(()=>show(nextOf(i)),(c.dur||4)*1000)
       }).catch(()=>{})}
     const go=()=>{if(user.current||!visible||document.hidden||going)return;going=true;show(idx)}
-    const stop=()=>{going=false;clear();E.forEach(e=>e.pause());setOn(false)}
+    const stop=()=>{going=false;clear();E.forEach(e=>e.pause());setOn(false);setCi(-1)}
     run.current={go,stop}
     if(!seq)E[0].addEventListener('ended',()=>{E[0].currentTime=0;E[0].play().catch(()=>{})})
     const start=()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,800))
@@ -61,5 +63,6 @@ export default function HeroVideo({src,srcSm,srcLg,clips,poster,t,lazy}){
     {photos.map(([c,i])=><figure key={c.img} className={`bg hv-shot${shot===i?' on':''}`} aria-hidden="true">
       <img src={c.img} srcSet={c.imgSm?`${c.imgSm} 720w, ${c.img} 1600w`:undefined} sizes="100vw" alt="" loading="lazy" decoding="async"/>
       {c.label&&<figcaption>{c.label}</figcaption>}</figure>)}
+    {chapters&&<ol className={'hv-ch'+(ci>=0?' run':'')}>{chapters.map((c,i)=><li key={c.href} className={i===ci?'on':''} style={{'--d':(list[i]?.dur||4)+'s'}}><Link href={c.href}><i aria-hidden="true"/><span>{c.label}</span></Link></li>)}</ol>}
     <button className="play" onClick={toggle} aria-label={on?t.pauseL:t.playL}><b>{on?'❚❚':'▶'}</b>{on?t.pause:t.play}</button>
   </>)}
