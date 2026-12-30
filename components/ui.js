@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Dock from './Dock'
-import {REAL,CERTS,PHONE,SITE,SOCIAL} from '../lib/site'
+import {REAL,CERTS,PHONE,SITE,SOCIAL,UVV} from '../lib/site'
 import {E,href} from '../lib/i18n'
 
 const u=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=66`
@@ -115,6 +115,11 @@ export function Strip({t,lang,imgs,sv,label}){
   const row=(a,rev)=><div className={'strip-row'+(rev?' rev':'')}><div className="strip-track">{a.map(([id,k])=><Link key={id} className="strip-i" href={href(lang,SV[k])}><img {...img(id)} sizes="(max-width:820px) 60vw, 26vw" alt="" loading="lazy" decoding="async"/><span>{nm[k]}<i aria-hidden="true">→</i></span></Link>)}</div></div>
   const all=imgs.map((id,i)=>[id,sv[i]])
   return(<section className="strip" aria-label={label[0]}><div className="w"><span className="eyebrow">{label[0]}</span><h2>{label[1]}</h2></div>{row(all.slice(0,half))}{row(all.slice(half),true)}</section>)}
+
+// Video ufficiale UVCAT affiancato alla certificazione CE (il video si carica solo quando si preme play)
+export function UvVideo({s,pr}){
+  return(<div className="uvv"><figure className="uvv-v"><div className="gv"><video controls preload="none" playsInline poster={UVV.poster} src={UVV.src}/><span className="dur">0:55</span></div><figcaption><b>{pr.vid}</b> {pr.vidn}</figcaption></figure>
+    <div className="uvv-c"><img src="/dispositivo-medico.svg" width="120" height="120" alt={s.s1.cert.alt} loading="lazy"/><h3>CE · Classe I</h3><p>{s.s1.cert.t}</p><p className="small">{s.s1.note}</p></div></div>)}
 
 // Servizi collegati: in fondo a ogni pagina, gli altri servizi e il "prossimo passo"
 export function More({t,lang,cur}){
