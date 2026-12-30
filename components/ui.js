@@ -23,12 +23,13 @@ export function Photo({id,alt,className='img',eager,ratio,big,sizes='(max-width:
   return(<div className={className} style={ratio?{aspectRatio:ratio}:undefined}>{im}</div>)}
 
 // h = sezione hero del dizionario: {eyebrow,title,text,alt}
-export function Hero({h,img:id,pos,big,t,lang,children}){
+export function Hero({h,img:id,pos,big,t,lang,children,ctas}){
   return(<div className={`hero${big?'':' sm'}`}>
     {id&&<img className="bg" {...img(id,true)} sizes="100vw" alt={h.alt||''} fetchPriority="high" style={pos?{objectPosition:pos}:undefined}/>}
     {children}
     <div className="in">{h.eyebrow&&<span className="eyebrow light">{h.eyebrow}</span>}<h1>{E(h.title)}</h1>{h.text&&<p>{h.text}</p>}
       {big&&<span className="scue" aria-hidden="true"><i/></span>}
+      {ctas&&!big&&<div className="ctas">{ctas.map(([l,u],i)=><Link key={u} className={'btn'+(i?' o':'')} href={u}>{l}</Link>)}</div>}
       {big&&<div className="ctas"><Link className="btn" href={href(lang,'/contatti')+'?r=preventivo#modulo'}>{t.q.btn}</Link><Link className="btn o" href={href(lang,'/servizi')}>{t.hero.cta2}</Link></div>}</div>
   </div>)}
 
@@ -122,10 +123,11 @@ export function UvVideo({s,pr}){
     <div className="uvv-c"><img src="/dispositivo-medico.svg" width="120" height="120" alt={s.s1.cert.alt} loading="lazy"/><h3>CE · Classe I</h3><p>{s.s1.cert.t}</p><p className="small">{s.s1.note}</p></div></div>)}
 
 // Servizi collegati: in fondo a ogni pagina, gli altri servizi e il "prossimo passo"
-export function More({t,lang,cur}){
+export function More({t,lang,cur,pg}){
   const nm=[t.footer.cons,t.footer.sic,t.footer.prog,t.footer.san,t.footer.mat],ci=SV.indexOf(cur),nx=ci<0?-1:(ci+1)%SV.length
   return(<section className="msv-s"><div className="w">
     <span className="eyebrow">{t.nav.moreE}</span><h2>{t.nav.moreH}</h2>
     {nx>=0&&<Link className="nxt" href={href(lang,SV[nx])}><small>{t.nav.next}</small><b>{nm[nx]}</b><i aria-hidden="true">→</i></Link>}
     <div className="msv">{SV.map((p,i)=>i===ci||i===nx?null:<Link key={p} className="msc" href={href(lang,p)}><span className="msn">{String(i+1).padStart(2,'0')}</span><b>{nm[i]}</b><small>{t.nav.dd[i]}</small><i aria-hidden="true">→</i></Link>)}</div>
+    <p className="msv-also"><span>{t.nav.also}</span>{[['/chi-siamo',t.nav.chi],['/progetti',t.nav.progetti],['/faq',t.nav.faq],['/contatti',t.nav.contatti]].filter(([p])=>p!==pg).map(([p,l])=><Link key={p} href={href(lang,p)}>{l} →</Link>)}</p>
   </div></section>)}
