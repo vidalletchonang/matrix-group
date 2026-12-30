@@ -290,7 +290,7 @@ html[data-sipario] .sipario.is-parting{background:transparent}
 .pmore{display:inline-block;color:var(--hiviz);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;text-decoration:none;border-bottom:2px solid var(--hiviz);padding-bottom:4px}
 .pmore:hover{color:#fff;border-color:#fff}
 .pin-prog{display:none}
-.pin.live .pin-track{height:calc(var(--n) * 100vh)}
+.pin.live .pin-track{height:calc(100vh + (var(--n) - 1) * 45vh)}
 .pin.live .pin-sticky{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow:hidden}
 .pin.live .pin-stage{position:relative;height:100%}
 .pin.live .pcard{position:absolute;inset:0;min-height:0;will-change:transform;box-shadow:0 -30px 60px -20px rgba(0,0,0,.5)}
